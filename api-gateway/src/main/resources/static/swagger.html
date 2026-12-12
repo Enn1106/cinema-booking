@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <title>CinemaGo - Swagger tổng hợp (qua API Gateway)</title>
+  <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui.css" />
+</head>
+<body>
+  <div id="ui"></div>
+  <script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
+  <script>
+    // Mỗi dịch vụ công bố hợp đồng OpenAPI riêng; Gateway gom lại ở một trang.
+    SwaggerUIBundle({
+      dom_id: '#ui',
+      urls: [
+        { name: 'User Service', url: '/docs/user/v3/api-docs' },
+        { name: 'Movie Service', url: '/docs/movie/v3/api-docs' },
+        { name: 'Booking Service', url: '/docs/booking/v3/api-docs' },
+        { name: 'Notification Service', url: '/docs/notification/v3/api-docs' }
+      ],
+      deepLinking: true
+    });
+  </script>
+</body>
+</html>

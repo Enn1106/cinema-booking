@@ -1,0 +1,27 @@
+server:
+  forward-headers-strategy: framework
+  port: 8081
+spring:
+  application:
+    name: user-service
+  datasource:
+    # SQL Server: cần bật TCP/IP cổng 1433 và đăng nhập SQL (sa). trustServerCertificate cho chứng chỉ tự ký khi chạy cục bộ.
+    url: "jdbc:sqlserver://${DB_HOST:localhost}:${DB_PORT:1433};databaseName=user_db;encrypt=true;trustServerCertificate=true"
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:Cinema@12345}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      # Chuỗi tiếng Việt lưu bằng NVARCHAR (nếu không sẽ mất dấu).
+      hibernate.use_nationalized_character_data: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  jwt-secret: ${JWT_SECRET:cinema-demo-secret-key-change-me-0123456789}
+  jwt-hours: ${JWT_HOURS:12}
+  seed: ${SEED:true}

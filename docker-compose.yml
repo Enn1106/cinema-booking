@@ -1,0 +1,99 @@
+# Chạy toàn bộ hệ thống: docker compose up --build
+# Chỉ frontend (3000) và API Gateway (8080) mở cổng ra máy chủ; SQL Server mở 1433 để bạn xem dữ liệu bằng SSMS/Azure Data Studio.
+x-service-env: &svc-env
+  DB_HOST: mssql
+  DB_USER: sa
+  DB_PASSWORD: ${DB_PASSWORD:-Cinema@12345}
+  INTERNAL_TOKEN: ${INTERNAL_TOKEN:-cinema-internal}
+  JWT_SECRET: ${JWT_SECRET:-cinema-demo-secret-key-change-me-0123456789}
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:-Cinema@12345}
+    ports:
+      - "1433:1433"
+    volumes:
+      - mssqldata:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  # Chạy một lần để tạo 4 database rồi thoát.
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on:
+      mssql: { condition: service_healthy }
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD:-Cinema@12345}
+    volumes:
+      - ./db/init.sql:/init.sql:ro
+    entrypoint: ["/bin/bash", "-c", "/opt/mssql-tools18/bin/sqlcmd -C -S mssql -U sa -P \"$$DB_PASSWORD\" -i /init.sql"]
+    restart: "no"
+
+  user-service:
+    build: ./user-service
+    restart: on-failure
+    environment:
+      <<: *svc-env
+    depends_on:
+      db-init: { condition: service_completed_successfully }
+
+  notification-service:
+    build: ./notification-service
+    restart: on-failure
+    environment:
+      <<: *svc-env
+    depends_on:
+      db-init: { condition: service_completed_successfully }
+
+  movie-service:
+    build: ./movie-service
+    restart: on-failure
+    environment:
+      <<: *svc-env
+    depends_on:
+      db-init: { condition: service_completed_successfully }
+
+  booking-service:
+    build: ./booking-service
+    restart: on-failure
+    environment:
+      <<: *svc-env
+      MOVIE_URL: http://movie-service:8082
+      NOTIFICATION_URL: http://notification-service:8084
+      HOLD_MINUTES: ${HOLD_MINUTES:-10}
+    depends_on:
+      db-init: { condition: service_completed_successfully }
+
+  api-gateway:
+    build: ./api-gateway
+    restart: on-failure
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-cinema-demo-secret-key-change-me-0123456789}
+      USER_URL: http://user-service:8081
+      MOVIE_URL: http://movie-service:8082
+      BOOKING_URL: http://booking-service:8083
+      NOTIFICATION_URL: http://notification-service:8084
+    ports:
+      - "8080:8080"
+    depends_on:
+      - user-service
+      - movie-service
+      - booking-service
+      - notification-service
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - api-gateway
+
+volumes:
+  mssqldata:

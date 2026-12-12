@@ -1,0 +1,61 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: user-service
+          uri: ${USER_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/auth/**,/api/users/**
+        - id: movie-service
+          uri: ${MOVIE_URL:http://localhost:8082}
+          predicates:
+            - Path=/api/movies/**,/api/cinemas/**,/api/showtimes/**
+        - id: booking-service
+          uri: ${BOOKING_URL:http://localhost:8083}
+          predicates:
+            - Path=/api/bookings/**
+        - id: notification-service
+          uri: ${NOTIFICATION_URL:http://localhost:8084}
+          predicates:
+            - Path=/api/notifications/**
+        - id: docs-user
+          uri: ${USER_URL:http://localhost:8081}
+          predicates:
+            - Path=/docs/user/v3/api-docs
+          filters:
+            - SetPath=/v3/api-docs
+        - id: docs-movie
+          uri: ${MOVIE_URL:http://localhost:8082}
+          predicates:
+            - Path=/docs/movie/v3/api-docs
+          filters:
+            - SetPath=/v3/api-docs
+        - id: docs-booking
+          uri: ${BOOKING_URL:http://localhost:8083}
+          predicates:
+            - Path=/docs/booking/v3/api-docs
+          filters:
+            - SetPath=/v3/api-docs
+        - id: docs-notification
+          uri: ${NOTIFICATION_URL:http://localhost:8084}
+          predicates:
+            - Path=/docs/notification/v3/api-docs
+          filters:
+            - SetPath=/v3/api-docs
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  jwt-secret: ${JWT_SECRET:cinema-demo-secret-key-change-me-0123456789}

@@ -1,0 +1,90 @@
+### CinemaGo - thử API trong IntelliJ HTTP Client (bấm mũi tên xanh cạnh mỗi request, chạy theo thứ tự).
+@gw = http://localhost:8080
+
+### 1. Danh sách phim đang chiếu (công khai)
+GET {{gw}}/api/movies?status=NOW_SHOWING
+
+### 2. Suất chiếu của phim 1 (công khai), lưu id suất đầu tiên
+GET {{gw}}/api/showtimes?movieId=1
+
+> {% client.global.set("showtimeId", response.body[0].id); %}
+
+### 3. Đăng nhập tài khoản demo (lưu token)
+POST {{gw}}/api/auth/login
+Content-Type: application/json
+
+{"email":"user@demo.vn","password":"Demo@123"}
+
+> {% client.global.set("token", response.body.token); %}
+
+### 4. Ghế đã bị chiếm của suất chiếu (công khai)
+GET {{gw}}/api/bookings/showtimes/{{showtimeId}}/seats
+
+### 5. Đặt ghế C4, C5 (giữ ghế 10 phút), lưu bookingId
+POST {{gw}}/api/bookings
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"showtimeId": {{showtimeId}}, "seats": ["C4","C5"]}
+
+> {% client.global.set("bookingId", response.body.id); %}
+
+### 6. Người thứ hai đặt trùng ghế C4: nhận 409 SEAT_TAKEN (đăng nhập user2 rồi chạy)
+POST {{gw}}/api/auth/login
+Content-Type: application/json
+
+{"email":"user2@demo.vn","password":"Demo@123"}
+
+> {% client.global.set("token2", response.body.token); %}
+
+###
+POST {{gw}}/api/bookings
+Authorization: Bearer {{token2}}
+Content-Type: application/json
+
+{"showtimeId": {{showtimeId}}, "seats": ["C4"]}
+
+### 7. Thanh toán giả lập thất bại (đơn vẫn giữ ghế, trả 402)
+POST {{gw}}/api/bookings/{{bookingId}}/pay
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"method":"MOMO","success":false}
+
+### 8. Thanh toán thành công (gọi 2 lần vẫn không tạo giao dịch trùng)
+POST {{gw}}/api/bookings/{{bookingId}}/pay
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"method":"MOMO"}
+
+### 9. Xem đơn và mã vé (trạng thái PAID)
+GET {{gw}}/api/bookings/{{bookingId}}
+Authorization: Bearer {{token}}
+
+### 10. Lịch sử trạng thái của đơn
+GET {{gw}}/api/bookings/{{bookingId}}/history
+Authorization: Bearer {{token}}
+
+### 11. Thông báo của tôi
+GET {{gw}}/api/notifications
+Authorization: Bearer {{token}}
+
+### 12. Admin: đăng nhập, xem thống kê
+POST {{gw}}/api/auth/login
+Content-Type: application/json
+
+{"email":"admin@demo.vn","password":"Demo@123"}
+
+> {% client.global.set("admin", response.body.token); %}
+
+###
+GET {{gw}}/api/bookings/admin/stats
+Authorization: Bearer {{admin}}
+
+### 13. Hủy đơn
+PATCH {{gw}}/api/bookings/{{bookingId}}/cancel
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"reason":"Đổi lịch"}

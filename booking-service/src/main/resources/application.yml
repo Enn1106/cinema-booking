@@ -1,0 +1,29 @@
+server:
+  forward-headers-strategy: framework
+  port: 8083
+spring:
+  application:
+    name: booking-service
+  datasource:
+    # SQL Server: cần bật TCP/IP cổng 1433 và đăng nhập SQL (sa). trustServerCertificate cho chứng chỉ tự ký khi chạy cục bộ.
+    url: "jdbc:sqlserver://${DB_HOST:localhost}:${DB_PORT:1433};databaseName=booking_db;encrypt=true;trustServerCertificate=true"
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:Cinema@12345}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      # Chuỗi tiếng Việt lưu bằng NVARCHAR (nếu không sẽ mất dấu).
+      hibernate.use_nationalized_character_data: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+app:
+  movie-url: ${MOVIE_URL:http://localhost:8082}
+  notification-url: ${NOTIFICATION_URL:http://localhost:8084}
+  internal-token: ${INTERNAL_TOKEN:cinema-internal}
+  # Thời gian giữ ghế chờ thanh toán (phút)
+  hold-minutes: ${HOLD_MINUTES:10}
