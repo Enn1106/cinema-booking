@@ -94,10 +94,18 @@ public class MovieController {
         m.durationMinutes = r.durationMinutes();
         m.rating = r.rating();
         m.ageRating = r.ageRating();
-        m.posterUrl = r.posterUrl();
-        m.trailerUrl = r.trailerUrl();
+        m.posterUrl = cleanUrl(r.posterUrl());
+        m.trailerUrl = cleanUrl(r.trailerUrl());
         if (r.status() != null) m.status = r.status();
         return m;
+    }
+
+    /** Chỉ nhận link http(s) hoặc ảnh đã tải lên (/api/posters/...). */
+    private static String cleanUrl(String u) {
+        if (u == null || u.isBlank()) return null;
+        String t = u.trim();
+        if (t.startsWith("http://") || t.startsWith("https://") || t.startsWith("/api/posters/")) return t;
+        throw new ApiException(400, "VALIDATION_ERROR", "Link phải bắt đầu bằng http://, https:// hoặc /api/posters/");
     }
 
     private static String fold(String s) {

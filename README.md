@@ -1,4 +1,4 @@
-# CinemaGo - Đặt vé xem phim (SOA, Spring Boot + React, SQL Server)
+# Ci Gi Vi - Đặt vé xem phim (SOA, Spring Boot + React, SQL Server)
 
 Hệ thống đặt vé xem phim theo kiến trúc hướng dịch vụ, xây theo khuôn của mẫu HomeFinder
 (API Gateway + các dịch vụ REST độc lập + React), **cơ sở dữ liệu là Microsoft SQL Server**.
@@ -64,8 +64,32 @@ Gọi lại khi đơn đã thanh toán trả về đơn cũ, không tạo giao d
 | user@demo.vn | USER |
 | user2@demo.vn | USER (dùng để thử đặt trùng ghế) |
 
-Dữ liệu mẫu (8 phim, 3 rạp, suất chiếu 5 ngày tới) do `DataSeeder` nạp khi dịch vụ chạy lần đầu (đặt `SEED=false` để tắt).
-Tên phim, rạp và địa chỉ đều là dữ liệu giả lập.
+Dữ liệu mẫu do `DataSeeder` nạp khi dịch vụ chạy lần đầu (đặt `SEED=false` để tắt): 13 phim, **2 rạp (Ci Gi Vi Hà Đông và Ci Gi Vi Cầu Giấy)**
+và suất chiếu của 5 ngày tới.
+
+- **Phim:** danh sách lấy theo lịch chiếu của các cụm rạp CGV trên Moveek và báo chí (tình trạng ngày 12/12/2026): tên phim, thể loại, thời lượng, phân loại độ tuổi.
+  Phần mô tả do nhóm tự viết ngắn gọn. Riêng thời lượng của *Trại Giam Hạnh Phúc* (120 phút) là số ước lượng vì nguồn không ghi.
+  Chưa có phim "Sắp chiếu" nào vì nguồn không liệt kê, hãy thêm ở trang Quản trị.
+- **Rạp:** địa chỉ mới ghi ở mức quận (Hà Đông, Cầu Giấy). Hãy cập nhật số nhà, tên đường ở Quản trị, tab Rạp chiếu.
+- **Suất chiếu và giá vé:** là dữ liệu minh họa sinh tự động, không phải lịch chiếu hay giá vé thật của bất kỳ hệ thống rạp nào.
+- Không có ảnh poster đi kèm; xem mục 3a để thêm poster. Dự án này là sản phẩm học tập, không liên kết với CGV.
+
+### 3a. Nhập dữ liệu và poster cho cả nhóm
+
+Dữ liệu phim và poster nằm trong thư mục `data/` của repo (xem `data/README.md`), nên cả nhóm dùng chung qua Git:
+
+1. Đăng nhập `admin@demo.vn`, Quản trị, tab **Phim**, điền thông tin, bấm **Chọn ảnh từ máy** để tải poster (JPG, PNG, WEBP, tối đa 5 MB). Ảnh lưu vào `data/posters/`.
+2. Bấm **Xuất movies.json**, lưu đè lên `data/movies.json`.
+3. `git add data/`, commit, push.
+4. Thành viên khác pull về và khởi động lại `movie-service`: phim mới và poster tự xuất hiện. Muốn cập nhật cả phim đã có sẵn: tab Phim, **Nhập movies.json**.
+
+Có thể sửa tay `data/movies.json` (trường `poster` là tên tệp trong `data/posters/` hoặc link https). Khi khởi động, hệ thống chỉ thêm phim chưa có, không ghi đè phim đã có.
+Dùng poster chính thức hoặc ảnh nhóm tự thiết kế; không công khai ảnh poster lên mạng khi chưa được phép.
+
+### 3b. Đặt lại dữ liệu mẫu (khi đã chạy bản cũ)
+
+Nếu database đã có dữ liệu của bản trước (3 rạp, phim giả lập), bộ nạp sẽ không ghi đè. Làm như sau:
+tắt `movie-service`, `booking-service`, `notification-service`, mở `db/reset.sql` trong SSMS rồi Execute (xóa và tạo lại 3 database này, giữ nguyên tài khoản), sau đó bật lại các dịch vụ.
 
 ## 4. Cài SQL Server (một lần)
 
@@ -123,7 +147,11 @@ Cổng 1433 mở ra máy chủ để bạn xem dữ liệu bằng SSMS (user `sa
 | GET | `/api/users/me` | Đăng nhập |
 | GET | `/api/movies?status=&q=&genre=`, `/api/movies/{id}` | Công khai |
 | POST/PUT/DELETE | `/api/movies` | ADMIN |
-| GET | `/api/cinemas` · POST `/api/cinemas` | Công khai · ADMIN |
+| GET | `/api/cinemas` | Công khai |
+| POST, PUT `/{id}`, DELETE `/{id}` | `/api/cinemas` | ADMIN |
+| POST | `/api/movies/poster` (tải poster, multipart) | ADMIN |
+| GET, POST | `/api/movies/export`, `/api/movies/import` | ADMIN |
+| GET | `/api/posters/<tên tệp>` (ảnh poster) | Công khai |
 | GET | `/api/showtimes?movieId=&cinemaId=&date=`, `/api/showtimes/{id}` | Công khai |
 | POST, PATCH `/{id}/cancel`, GET `/all` | `/api/showtimes` | ADMIN |
 | GET | `/api/bookings/showtimes/{id}/seats` | Công khai |

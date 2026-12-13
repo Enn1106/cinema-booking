@@ -16,13 +16,14 @@ export const getToken = () => localStorage.getItem('cg_token');
 
 async function request(method, path, body) {
   const headers = {};
-  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const isForm = typeof FormData !== 'undefined' && body instanceof FormData;
+  if (body !== undefined && !isForm) headers['Content-Type'] = 'application/json';
   const token = getToken();
   if (token) headers.Authorization = 'Bearer ' + token;
 
   let res;
   try {
-    res = await fetch('/api' + path, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+    res = await fetch('/api' + path, { method, headers, body: body === undefined ? undefined : isForm ? body : JSON.stringify(body) });
   } catch {
     throw new ApiError(0, 'NETWORK', 'Không kết nối được máy chủ');
   }
@@ -43,6 +44,8 @@ async function request(method, path, body) {
 export const api = {
   get: (p) => request('GET', p),
   post: (p, b) => request('POST', p, b ?? {}),
+  /** Tải tệp lên (multipart/form-data). */
+  upload: (p, formData) => request('POST', p, formData),
   put: (p, b) => request('PUT', p, b ?? {}),
   patch: (p, b) => request('PATCH', p, b ?? {}),
   del: (p) => request('DELETE', p),

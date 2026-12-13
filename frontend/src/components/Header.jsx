@@ -9,8 +9,8 @@ export default function Header() {
     <header className="header">
       <div className="header-in">
         <Link to="/" className="logo">
-          <span className="logo-mark">CG</span>
-          <span>CINEMAGO</span>
+          <span className="logo-mark">CV</span>
+          <span>CI GI VI</span>
         </Link>
         <nav className="nav" aria-label="Điều hướng chính">
           <NavLink to="/" end>Phim</NavLink>

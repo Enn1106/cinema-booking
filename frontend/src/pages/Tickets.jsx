@@ -182,7 +182,7 @@ export function Ticket() {
           <div className="ticket-stub-top">
             <div className="ticket-head">
               <div>
-                <p className="eyebrow">CinemaGo E-Ticket · #{b.id}</p>
+                <p className="eyebrow">Ci Gi Vi E-Ticket · #{b.id}</p>
                 <h1 style={{ marginTop: 4 }}>{b.movieTitle}</h1>
                 <p className="muted small" style={{ margin: '4px 0 0' }}>{b.cinemaName} · {b.room}</p>
               </div>

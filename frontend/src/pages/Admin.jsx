@@ -1,6 +1,8 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../api';
+import Poster from '../components/Poster';
+import PosterField from '../components/PosterField';
 import { useApp } from '../context';
 import { fmtDateTime, MOVIE_STATUS, money, STATUS } from '../format';
 import { StatusBadge } from './Tickets';
@@ -91,6 +93,7 @@ function Movies() {
   const [list, setList] = useState([]);
   const [f, setF] = useState(EMPTY_MOVIE);
   const [editing, setEditing] = useState(null);
+  const importRef = useRef(null);
   const load = useCallback(() => api.get('/movies').then(setList).catch(() => {}), []);
   useEffect(() => {
     load();
@@ -115,6 +118,38 @@ function Movies() {
       await api.put('/movies/' + editing.id, moviePayload(editing));
       toast('Đã cập nhật thông tin phim', 'ok');
       setEditing(null);
+      load();
+    } catch (ex) {
+      toast(ex.message, 'error');
+    }
+  };
+
+  // Tải toàn bộ phim về dạng movies.json để commit lên Git cho cả nhóm.
+  const exportJson = async () => {
+    try {
+      const data = await api.get('/movies/export');
+      const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'movies.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      toast('Đã xuất ' + data.length + ' phim. Lưu đè lên data/movies.json rồi commit.', 'ok');
+    } catch (ex) {
+      toast(ex.message, 'error');
+    }
+  };
+
+  const importJson = async (e) => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!Array.isArray(data)) throw new Error('Tệp JSON phải là một danh sách phim');
+      if (!window.confirm('Nhập ' + data.length + ' phim? Phim trùng tên sẽ bị ghi đè.')) return;
+      const r = await api.post('/movies/import', data);
+      toast('Đã thêm ' + r.created + ', cập nhật ' + r.updated + ', bỏ qua ' + r.skipped, 'ok');
       load();
     } catch (ex) {
       toast(ex.message, 'error');
@@ -153,18 +188,31 @@ function Movies() {
         <label>Đánh giá (0–10)<input type="number" min="0" max="10" step="0.1" value={f.rating} onChange={set('rating')} /></label>
         <label>Độ tuổi<select value={f.ageRating} onChange={set('ageRating')}><option>P</option><option>T13</option><option>T16</option><option>T18</option></select></label>
         <label>Trạng thái<select value={f.status} onChange={set('status')}>{Object.entries(MOVIE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-        <label>Link ảnh poster (tùy chọn)<input value={f.posterUrl} onChange={set('posterUrl')} placeholder="https://..." /></label>
         <label>Link trailer (tùy chọn)<input value={f.trailerUrl} onChange={set('trailerUrl')} placeholder="https://..." /></label>
         <label className="span2">Mô tả<textarea rows="3" value={f.description} onChange={set('description')} /></label>
+        <div className="span2"><PosterField title={f.title} value={f.posterUrl} onChange={(u) => setF({ ...f, posterUrl: u })} /></div>
         <div className="span2"><button className="btn">Thêm phim</button></div>
       </form>
 
+      <div className="panel data-tools">
+        <div>
+          <b>Dữ liệu chung của nhóm</b>
+          <p className="muted small" style={{ margin: '2px 0 0' }}>Xuất movies.json rồi commit cùng thư mục data/posters để các thành viên khác nhận được phim và poster.</p>
+        </div>
+        <div className="row">
+          <button type="button" className="btn outline sm" onClick={exportJson}>Xuất movies.json</button>
+          <button type="button" className="btn outline sm" onClick={() => importRef.current && importRef.current.click()}>Nhập movies.json</button>
+          <input ref={importRef} type="file" accept="application/json,.json" hidden onChange={importJson} />
+        </div>
+      </div>
+
       <div className="table-wrap">
         <table>
-          <thead><tr><th>Tên phim</th><th>Thể loại</th><th>Thời lượng</th><th>Độ tuổi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <thead><tr><th>Poster</th><th>Tên phim</th><th>Thể loại</th><th>Thời lượng</th><th>Độ tuổi</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
           <tbody>
             {list.map((m) => (
               <tr key={m.id}>
+                <td><div className="poster-thumb"><Poster key={m.posterUrl || 'none'} movie={m} /></div></td>
                 <td><b>{m.title}</b></td>
                 <td>{m.genre || '-'}</td>
                 <td className="mono">{m.durationMinutes}p</td>
@@ -200,9 +248,9 @@ function Movies() {
               <label>Đánh giá (0–10)<input type="number" min="0" max="10" step="0.1" value={editing.rating ?? 0} onChange={(e) => setEditing({ ...editing, rating: e.target.value })} /></label>
               <label>Độ tuổi<select value={editing.ageRating || 'T13'} onChange={(e) => setEditing({ ...editing, ageRating: e.target.value })}><option>P</option><option>T13</option><option>T16</option><option>T18</option></select></label>
               <label>Trạng thái<select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}>{Object.entries(MOVIE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
-              <label>Link ảnh poster<input value={editing.posterUrl} onChange={(e) => setEditing({ ...editing, posterUrl: e.target.value })} /></label>
               <label>Link trailer<input value={editing.trailerUrl} onChange={(e) => setEditing({ ...editing, trailerUrl: e.target.value })} /></label>
               <label className="span2">Mô tả<textarea rows="3" value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></label>
+              <div className="span2"><PosterField title={editing.title} value={editing.posterUrl} onChange={(u) => setEditing({ ...editing, posterUrl: u })} /></div>
               <div className="span2 row">
                 <button className="btn">Lưu thay đổi</button>
                 <button type="button" className="btn outline" onClick={() => setEditing(null)}>Hủy</button>
@@ -215,10 +263,13 @@ function Movies() {
   );
 }
 
+const EMPTY_CINEMA = { name: '', address: '', city: 'Hà Nội' };
+
 function Cinemas() {
   const { toast } = useApp();
   const [list, setList] = useState([]);
-  const [f, setF] = useState({ name: '', address: '', city: 'TP. Hồ Chí Minh' });
+  const [f, setF] = useState(EMPTY_CINEMA);
+  const [editing, setEditing] = useState(null);
   const load = useCallback(() => api.get('/cinemas').then(setList).catch(() => {}), []);
   useEffect(() => {
     load();
@@ -230,7 +281,30 @@ function Cinemas() {
     try {
       await api.post('/cinemas', f);
       toast('Đã thêm rạp mới', 'ok');
-      setF({ name: '', address: '', city: 'TP. Hồ Chí Minh' });
+      setF(EMPTY_CINEMA);
+      load();
+    } catch (ex) {
+      toast(ex.message, 'error');
+    }
+  };
+
+  const saveEdit = async (e) => {
+    e.preventDefault();
+    try {
+      await api.put('/cinemas/' + editing.id, { name: editing.name, address: editing.address, city: editing.city });
+      toast('Đã cập nhật rạp', 'ok');
+      setEditing(null);
+      load();
+    } catch (ex) {
+      toast(ex.message, 'error');
+    }
+  };
+
+  const del = async (c) => {
+    if (!window.confirm('Xóa rạp "' + c.name + '"?')) return;
+    try {
+      await api.del('/cinemas/' + c.id);
+      toast('Đã xóa rạp', 'ok');
       load();
     } catch (ex) {
       toast(ex.message, 'error');
@@ -241,15 +315,15 @@ function Cinemas() {
     <>
       <form className="panel form grid2" onSubmit={add}>
         <h2 className="span2">Thêm rạp chiếu</h2>
-        <label>Tên rạp<input value={f.name} onChange={set('name')} placeholder="CinemaGo..." required /></label>
-        <label>Thành phố<input value={f.city} onChange={set('city')} placeholder="Hà Nội, TP. Hồ Chí Minh..." /></label>
+        <label>Tên rạp<input value={f.name} onChange={set('name')} placeholder="Ci Gi Vi..." required /></label>
+        <label>Thành phố<input value={f.city} onChange={set('city')} placeholder="Hà Nội" /></label>
         <label className="span2">Địa chỉ<input value={f.address} onChange={set('address')} placeholder="Số nhà, đường, quận..." /></label>
         <div className="span2"><button className="btn">Thêm rạp</button></div>
       </form>
 
       <div className="table-wrap">
         <table>
-          <thead><tr><th>#</th><th>Tên rạp</th><th>Thành phố</th><th>Địa chỉ</th></tr></thead>
+          <thead><tr><th>#</th><th>Tên rạp</th><th>Thành phố</th><th>Địa chỉ</th><th>Thao tác</th></tr></thead>
           <tbody>
             {list.map((c) => (
               <tr key={c.id}>
@@ -257,11 +331,37 @@ function Cinemas() {
                 <td><b>{c.name}</b></td>
                 <td>{c.city || '-'}</td>
                 <td>{c.address || '-'}</td>
+                <td>
+                  <div className="row">
+                    <button type="button" className="btn outline sm" onClick={() => setEditing({ ...c, address: c.address || '', city: c.city || '' })}>Sửa</button>
+                    <button type="button" className="btn danger sm" onClick={() => del(c)}>Xóa</button>
+                  </div>
+                </td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
+      {editing && (
+        <div className="overlay" onClick={() => setEditing(null)}>
+          <div className="modal wide" role="dialog" aria-modal="true" aria-label="Sửa thông tin rạp" onClick={(e) => e.stopPropagation()}>
+            <div className="between">
+              <h2>Sửa rạp: {editing.name}</h2>
+              <button type="button" className="btn outline sm" onClick={() => setEditing(null)}>✕</button>
+            </div>
+            <form className="form grid2" style={{ marginBottom: 0 }} onSubmit={saveEdit}>
+              <label>Tên rạp<input value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} required /></label>
+              <label>Thành phố<input value={editing.city} onChange={(e) => setEditing({ ...editing, city: e.target.value })} /></label>
+              <label className="span2">Địa chỉ<input value={editing.address} onChange={(e) => setEditing({ ...editing, address: e.target.value })} placeholder="Số nhà, đường, quận..." /></label>
+              <div className="span2 row">
+                <button className="btn">Lưu thay đổi</button>
+                <button type="button" className="btn outline" onClick={() => setEditing(null)}>Hủy</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </>
   );
 }
@@ -272,7 +372,7 @@ function Showtimes() {
   const [cinemas, setCinemas] = useState([]);
   const [list, setList] = useState([]);
   const [limit, setLimit] = useState(30);
-  const [f, setF] = useState({ movieId: '', cinemaId: '', room: 'Phòng 1', startTime: '', price: 90000, seatRows: 6, seatCols: 10 });
+  const [f, setF] = useState({ movieId: '', cinemaId: '', room: 'Phòng 1', format: '2D Phụ đề Việt', startTime: '', price: 90000, seatRows: 6, seatCols: 10 });
   const load = useCallback(() => api.get('/showtimes/all').then(setList).catch(() => {}), []);
   useEffect(() => {
     api.get('/movies').then(setMovies).catch(() => {});
@@ -288,6 +388,7 @@ function Showtimes() {
         movieId: Number(f.movieId),
         cinemaId: Number(f.cinemaId),
         room: f.room,
+        format: f.format,
         startTime: f.startTime,
         price: Number(f.price),
         seatRows: Number(f.seatRows),
@@ -318,6 +419,7 @@ function Showtimes() {
         <label>Phim<select value={f.movieId} onChange={set('movieId')} required><option value="">Chọn phim</option>{movies.filter((m) => m.status !== 'ENDED').map((m) => <option key={m.id} value={m.id}>{m.title}</option>)}</select></label>
         <label>Rạp<select value={f.cinemaId} onChange={set('cinemaId')} required><option value="">Chọn rạp</option>{cinemas.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         <label>Phòng<input value={f.room} onChange={set('room')} required /></label>
+        <label>Định dạng<select value={f.format} onChange={set('format')}><option>2D Phụ đề Việt</option><option>2D Phụ đề Anh</option><option>2D Lồng tiếng</option><option>3D</option></select></label>
         <label>Giờ chiếu<input type="datetime-local" value={f.startTime} onChange={set('startTime')} required /></label>
         <label>Giá vé (đ)<input type="number" min="1000" step="1000" value={f.price} onChange={set('price')} required /></label>
         <label>Số hàng ghế<input type="number" min="1" max="26" value={f.seatRows} onChange={set('seatRows')} /></label>
@@ -332,7 +434,7 @@ function Showtimes() {
             {list.slice(0, limit).map((s) => (
               <tr key={s.id}>
                 <td><b>{s.movieTitle}</b></td>
-                <td>{s.cinemaName} · {s.room}</td>
+                <td>{s.cinemaName} · {s.room}<div className="muted small">{s.format || '2D'}</div></td>
                 <td className="mono">{fmtDateTime(s.startTime)}</td>
                 <td className="mono">{s.seatRows}×{s.seatCols}</td>
                 <td className="mono">{money(s.price)}</td>
@@ -393,7 +495,7 @@ function Bookings() {
       <form className="panel form row" style={{ marginBottom: 18 }} onSubmit={checkin}>
         <label className="grow">
           Soát vé tại quầy bằng mã vé
-          <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Nhập mã vé, ví dụ CG-XXXXXXXX" required />
+          <input value={code} onChange={(e) => setCode(e.target.value)} placeholder="Nhập mã vé, ví dụ CV-XXXXXXXX" required />
         </label>
         <button className="btn">Xác nhận soát vé</button>
       </form>
@@ -452,7 +554,7 @@ export default function Admin() {
     <>
       <div className="section-head" style={{ marginTop: 0 }}>
         <div>
-          <p className="eyebrow">CinemaGo Backoffice</p>
+          <p className="eyebrow">Ci Gi Vi Backoffice</p>
           <h1 className="title" style={{ margin: '4px 0 0' }}>Quản trị rạp</h1>
         </div>
       </div>

@@ -43,6 +43,7 @@ public class ShowtimeController {
             @NotBlank String room,
             @NotNull LocalDateTime startTime,
             @NotNull @Positive BigDecimal price,
+            String format,
             Integer seatRows,
             Integer seatCols) {}
 
@@ -99,6 +100,7 @@ public class ShowtimeController {
         s.room = r.room().trim();
         s.startTime = r.startTime();
         s.price = r.price();
+        if (r.format() != null && !r.format().isBlank()) s.format = r.format().trim();
         s.seatRows = rows;
         s.seatCols = cols;
         return views.view(showtimes.save(s));

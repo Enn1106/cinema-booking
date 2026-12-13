@@ -57,6 +57,9 @@ services:
     restart: on-failure
     environment:
       <<: *svc-env
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data
     depends_on:
       db-init: { condition: service_completed_successfully }
 

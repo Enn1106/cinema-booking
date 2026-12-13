@@ -27,7 +27,7 @@ jget() { # chuỗi_json khóa  ->  giá trị đầu tiên của khóa (đủ d�
   echo "$1" | sed -n "s/.*\"$2\":\"\{0,1\}\([^\",}]*\).*/\1/p" | head -1
 }
 
-echo "== Kiểm thử CinemaGo tại $BASE =="
+echo "== Kiểm thử Ci Gi Vi tại $BASE =="
 
 # --- Xác thực ---
 req POST /api/auth/login "" '{"email":"user@demo.vn","password":"Demo@123"}'

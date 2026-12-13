@@ -19,7 +19,7 @@ spring:
         - id: movie-service
           uri: ${MOVIE_URL:http://localhost:8082}
           predicates:
-            - Path=/api/movies/**,/api/cinemas/**,/api/showtimes/**
+            - Path=/api/movies/**,/api/cinemas/**,/api/showtimes/**,/api/posters/**
         - id: booking-service
           uri: ${BOOKING_URL:http://localhost:8083}
           predicates:

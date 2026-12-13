@@ -123,10 +123,10 @@ export default function MovieDetail() {
                       key={s.id}
                       to={'/book/' + s.id}
                       className="chip"
-                      aria-label={fmtTime(s.startTime) + ', ' + s.room + ', ' + money(s.price)}
+                      aria-label={fmtTime(s.startTime) + ', ' + (s.format || '') + ', ' + s.room + ', ' + money(s.price)}
                     >
                       <b>{fmtTime(s.startTime)}</b>
-                      <small>{s.room} · {money(s.price)}</small>
+                      <small>{s.format ? s.format + ' · ' : ''}{s.room} · {money(s.price)}</small>
                     </Link>
                   ))}
                 </div>

@@ -44,6 +44,7 @@ public class ShowtimeViews {
         v.put("cinemaName", c == null ? null : c.name);
         v.put("cinemaAddress", c == null ? null : c.address);
         v.put("room", s.room);
+        v.put("format", s.format);
         v.put("startTime", s.startTime);
         v.put("price", s.price);
         v.put("seatRows", s.seatRows);

@@ -33,7 +33,7 @@ export default function Poster({ movie }) {
       aria-label={movie.title}
     >
       <div className="poster-art-top">
-        <span>{movie.genre || 'CinemaGo'}</span>
+        <span>{movie.genre || 'Ci Gi Vi'}</span>
         <span>{movie.ageRating || 'PG'}</span>
       </div>
       <div

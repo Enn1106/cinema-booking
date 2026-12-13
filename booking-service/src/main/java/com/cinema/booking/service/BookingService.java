@@ -315,7 +315,7 @@ public class BookingService {
 
     private String newTicketCode() {
         while (true) {
-            StringBuilder sb = new StringBuilder("CG-");
+            StringBuilder sb = new StringBuilder("CV-");
             for (int i = 0; i < 8; i++) sb.append(ALPHABET.charAt(RANDOM.nextInt(ALPHABET.length())));
             String code = sb.toString();
             if (bookings.findByTicketCode(code).isEmpty()) return code;

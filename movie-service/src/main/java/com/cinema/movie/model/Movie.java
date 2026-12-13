@@ -23,7 +23,11 @@ public class Movie {
     /** Phân loại độ tuổi: P, T13, T16, T18. */
     public String ageRating;
 
+    /** Ảnh poster: đường dẫn nội bộ /api/posters/<tệp> (ảnh tải lên) hoặc link http(s) bên ngoài. */
+    @Column(length = 1000)
     public String posterUrl;
+
+    @Column(length = 1000)
     public String trailerUrl;
 
     /** NOW_SHOWING, COMING_SOON hoặc ENDED. */

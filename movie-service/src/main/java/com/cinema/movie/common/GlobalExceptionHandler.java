@@ -7,6 +7,7 @@ import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -32,6 +33,7 @@ public class GlobalExceptionHandler {
         return body(e.status, e.code, e.getMessage(), req);
     }
 
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, Object>> invalid(MethodArgumentNotValidException e, HttpServletRequest req) {
         String msg = e.getBindingResult().getFieldErrors().stream()
@@ -45,10 +47,6 @@ public class GlobalExceptionHandler {
         return body(400, "VALIDATION_ERROR", "Nội dung yêu cầu không đọc được", req);
     }
 
-    @ExceptionHandler(org.springframework.web.multipart.MaxUploadSizeExceededException.class)
-    public ResponseEntity<Map<String, Object>> tooLarge(org.springframework.web.multipart.MaxUploadSizeExceededException e, HttpServletRequest req) {
-        return body(413, "PAYLOAD_TOO_LARGE", "Ảnh quá lớn (tối đa 5MB mỗi ảnh)", req);
-    }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, Object>> other(Exception e, HttpServletRequest req) {

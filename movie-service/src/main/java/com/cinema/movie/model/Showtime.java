@@ -31,6 +31,9 @@ public class Showtime {
     @Column(nullable = false, precision = 12, scale = 0)
     public BigDecimal price;
 
+    /** Định dạng chiếu, ví dụ "2D Phụ đề Việt", "2D Phụ đề Anh", "2D Lồng tiếng". */
+    public String format = "2D Phụ đề Việt";
+
     public int seatRows = 6;
     public int seatCols = 10;
 

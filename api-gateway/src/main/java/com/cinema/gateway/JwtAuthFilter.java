@@ -79,7 +79,7 @@ public class JwtAuthFilter implements GlobalFilter, Ordered {
         if (path.startsWith("/api/auth/")) return true;
         // Xem phim, rạp, suất chiếu và sơ đồ ghế không cần đăng nhập; đặt vé thì cần.
         return HttpMethod.GET.equals(method)
-                && (path.startsWith("/api/movies") || path.startsWith("/api/cinemas") || path.startsWith("/api/showtimes")
+                && (path.startsWith("/api/movies") || path.startsWith("/api/posters") || path.startsWith("/api/cinemas") || path.startsWith("/api/showtimes")
                 || path.matches("/api/bookings/showtimes/\\d+/seats"));
     }
 

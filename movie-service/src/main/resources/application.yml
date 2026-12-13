@@ -4,6 +4,10 @@ server:
 spring:
   application:
     name: movie-service
+  servlet:
+    multipart:
+      max-file-size: 6MB
+      max-request-size: 7MB
   datasource:
     # SQL Server: cần bật TCP/IP cổng 1433 và đăng nhập SQL (sa). trustServerCertificate cho chứng chỉ tự ký khi chạy cục bộ.
     url: "jdbc:sqlserver://${DB_HOST:localhost}:${DB_PORT:1433};databaseName=movie_db;encrypt=true;trustServerCertificate=true"
@@ -24,3 +28,5 @@ management:
 app:
   internal-token: ${INTERNAL_TOKEN:cinema-internal}
   seed: ${SEED:true}
+  # Thư mục chứa movies.json và posters/ (để trống: tự tìm thư mục data/ của repo)
+  data-dir: ${DATA_DIR:}

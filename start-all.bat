@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 echo ==============================================
-echo   CinemaGo - khoi dong tat ca dich vu
+echo   Ci Gi Vi - khoi dong tat ca dich vu
 echo ==============================================
 echo Can: JDK 17+, Maven (lenh mvn), Node 20+, va SQL Server dang chay o localhost:1433.
 echo Neu may chua co mvn, hay chay tung service trong IntelliJ (xem README muc 5).

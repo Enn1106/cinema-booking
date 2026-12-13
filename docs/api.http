@@ -1,4 +1,4 @@
-### CinemaGo - thử API trong IntelliJ HTTP Client (bấm mũi tên xanh cạnh mỗi request, chạy theo thứ tự).
+### Ci Gi Vi - thử API trong IntelliJ HTTP Client (bấm mũi tên xanh cạnh mỗi request, chạy theo thứ tự).
 @gw = http://localhost:8080
 
 ### 1. Danh sách phim đang chiếu (công khai)

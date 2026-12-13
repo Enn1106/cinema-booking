@@ -20,7 +20,7 @@ public class DataSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (!seed || repo.count() > 0) return;
-        add(2L, "WELCOME", "Chào mừng đến CinemaGo", "Chọn phim, chọn ghế và nhận vé điện tử chỉ trong vài bước.");
+        add(2L, "WELCOME", "Chào mừng đến Ci Gi Vi", "Chọn phim, chọn ghế và nhận vé điện tử chỉ trong vài bước.");
         add(1L, "SYSTEM", "Hệ thống đã sẵn sàng", "Bạn có thể thêm phim và suất chiếu ở trang Quản trị.");
     }
 

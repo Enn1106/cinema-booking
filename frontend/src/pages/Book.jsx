@@ -149,6 +149,7 @@ export default function Book() {
             <dt>Suất chiếu</dt><dd className="mono">{fmtDateTime(show.startTime)}</dd>
             <dt>Rạp</dt><dd>{show.cinemaName}</dd>
             <dt>Phòng</dt><dd>{show.room}</dd>
+            <dt>Định dạng</dt><dd>{show.format || '2D'}</dd>
             <dt>Đơn giá</dt><dd className="mono">{money(show.price)}</dd>
             <dt>Ghế ({sorted.length}/{MAX})</dt>
             <dd>
