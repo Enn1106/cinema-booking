@@ -34,7 +34,7 @@ export default function Poster({ movie }) {
     >
       <div className="poster-art-top">
         <span>{movie.genre || 'Ci Gi Vi'}</span>
-        <span>{movie.ageRating || 'PG'}</span>
+        <span>{movie.ageRating || ''}</span>
       </div>
       <div
         className="poster-art-circle"

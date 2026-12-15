@@ -14,6 +14,10 @@ function Layout() {
     <>
       <Header />
       <main className="main"><Outlet /></main>
+      <footer className="muted" style={{ display: 'flex', gap: 6, alignItems: 'center', justifyContent: 'center', flexWrap: 'wrap', padding: '8px 16px', fontSize: 10, opacity: 0.6 }}>
+        <a href="https://www.themoviedb.org" target="_blank" rel="noreferrer"><img src="/tmdb.svg" alt="TMDB" height="8" /></a>
+        <span>This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</span>
+      </footer>
     </>
   );
 }

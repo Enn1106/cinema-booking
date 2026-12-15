@@ -215,7 +215,7 @@ function Movies() {
                 <td><div className="poster-thumb"><Poster key={m.posterUrl || 'none'} movie={m} /></div></td>
                 <td><b>{m.title}</b></td>
                 <td>{m.genre || '-'}</td>
-                <td className="mono">{m.durationMinutes}p</td>
+                <td className="mono">{m.durationMinutes ? m.durationMinutes + 'p' : '-'}</td>
                 <td><span className="tag">{m.ageRating || '-'}</span></td>
                 <td>
                   <select aria-label={'Trạng thái của ' + m.title} value={m.status} onChange={(e) => setStatus(m, e.target.value)}>
@@ -244,9 +244,9 @@ function Movies() {
             <form className="form grid2" style={{ marginBottom: 0 }} onSubmit={saveEdit}>
               <label>Tên phim<input value={editing.title} onChange={(e) => setEditing({ ...editing, title: e.target.value })} required /></label>
               <label>Thể loại<input value={editing.genre} onChange={(e) => setEditing({ ...editing, genre: e.target.value })} /></label>
-              <label>Thời lượng (phút)<input type="number" min="1" value={editing.durationMinutes} onChange={(e) => setEditing({ ...editing, durationMinutes: e.target.value })} required /></label>
+              <label>Thời lượng (phút)<input type="number" min="1" value={editing.durationMinutes ?? ''} onChange={(e) => setEditing({ ...editing, durationMinutes: e.target.value })} required /></label>
               <label>Đánh giá (0–10)<input type="number" min="0" max="10" step="0.1" value={editing.rating ?? 0} onChange={(e) => setEditing({ ...editing, rating: e.target.value })} /></label>
-              <label>Độ tuổi<select value={editing.ageRating || 'T13'} onChange={(e) => setEditing({ ...editing, ageRating: e.target.value })}><option>P</option><option>T13</option><option>T16</option><option>T18</option></select></label>
+              <label>Độ tuổi<select value={editing.ageRating || ''} onChange={(e) => setEditing({ ...editing, ageRating: e.target.value })}><option value="">Chưa rõ</option><option>P</option><option>T13</option><option>T16</option><option>T18</option></select></label>
               <label>Trạng thái<select value={editing.status} onChange={(e) => setEditing({ ...editing, status: e.target.value })}>{Object.entries(MOVIE_STATUS).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
               <label>Link trailer<input value={editing.trailerUrl} onChange={(e) => setEditing({ ...editing, trailerUrl: e.target.value })} /></label>
               <label className="span2">Mô tả<textarea rows="3" value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} /></label>

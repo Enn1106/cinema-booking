@@ -1,172 +1,844 @@
 [
   {
-    "title": "Trại Giam Hạnh Phúc",
-    "genre": "Chính kịch, Hài",
-    "durationMinutes": 120,
-    "rating": 0.0,
+    "title": "Dune: Hành Tinh Cát - Phần Ba",
+    "genre": "Khoa Học Viễn Tưởng, Phiêu Lưu",
+    "durationMinutes": 150,
+    "rating": 5.7,
     "status": "NOW_SHOWING",
-    "description": "Một thầy giáo hiền lành phải vào tù sau khi gây ra án mạng để bảo vệ em gái. Phim Việt khởi chiếu từ 20/11/2026.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Anh",
-      "2D Phụ đề Việt"
-    ]
+    "description": "Lấy bối cảnh gần hai thập kỷ sau khi Paul Atreides nắm quyền kiểm soát Đế chế, giờ đây, khi đã trở thành một Hoàng đế tàn nhẫn, Paul phải đối mặt với những hậu quả từ chính sự cai trị của mình. Những đồng minh cũ trở lại, những mối đe dọa mới trỗi dậy, và cả sự phản bội luôn lẩn khuất trong bóng tối. Bị ám ảnh bởi viễn cảnh Đế chế sụp đổ cùng sự trở lại của một người anh từng yêu thương, Paul bị cuốn vào một âm mưu hủy diệt - mà trung tâm của bí mật ấy lại chính là Chani. Cuộc nổi dậy dần nhen nhóm, những kẻ thù ngày một áp sát. Chính lúc này đây, Paul sẽ phải đối diện với cái giá thực sự của quyền lực, đánh đổi bằng định mệnh của những người quan trọng nhất cuộc đời anh.",
+    "poster": "tmdb-1170608.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=mWjLTxrXsxk",
+    "sourceUrl": "https://www.themoviedb.org/movie/1170608"
   },
   {
-    "title": "Mẹ Mìn: Giao Kèo Với Quỷ",
-    "genre": "Chính kịch, Bí ẩn",
-    "durationMinutes": 113,
-    "rating": 0.0,
-    "ageRating": "T18",
+    "title": "Quái Nhân Đất Sét",
+    "genre": "Kinh Dị, Gây Cấn, Khoa Học Viễn Tưởng",
+    "durationMinutes": 109,
+    "rating": 7.7,
     "status": "NOW_SHOWING",
-    "description": "Phim Việt khai thác những góc khuất của con người khi đứng trước tham vọng và cám dỗ. Khởi chiếu từ 02/12/2026.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Anh",
-      "2D Phụ đề Việt"
-    ]
-  },
-  {
-    "title": "Bắt Cá Ba Tay",
-    "genre": "Tình cảm, Chính kịch",
-    "durationMinutes": 119,
-    "rating": 0.0,
-    "ageRating": "T16",
-    "status": "NOW_SHOWING",
-    "description": "Phim Việt thể loại tình cảm, chính kịch. Khởi chiếu từ 04/12/2026.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Anh",
-      "2D Phụ đề Việt"
-    ]
-  },
-  {
-    "title": "Khởi Nguyên Giáng Sinh",
-    "genre": "Chính kịch, Giật gân",
-    "durationMinutes": 115,
-    "rating": 0.0,
-    "ageRating": "T16",
-    "status": "NOW_SHOWING",
-    "description": "Phim chính kịch kết hợp yếu tố giật gân, chiếu dịp cuối năm.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "Bộ phim theo chân hành trình sa ngã kinh hoàng của một diễn viên triển vọng ở Hollywood khi anh dần biến thành một quái vật bị thôi thúc bởi lòng thù hận, qua đó phơi bày sự đánh mất bản ngã và nhân tính, những tàn phá của tình yêu độc hại và mặt tối của tham vọng khoa học.",
+    "poster": "tmdb-1400940.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=f7jlCqdtwdM",
+    "sourceUrl": "https://www.themoviedb.org/movie/1400940"
   },
   {
     "title": "Đấu Trường Sinh Tử: Bình Minh Ngày Chiêu Quân",
-    "genre": "Hành động, Phiêu lưu, Khoa học viễn tưởng",
-    "durationMinutes": 158,
-    "rating": 0.0,
-    "ageRating": "T16",
+    "genre": "Khoa Học Viễn Tưởng, Hành Động, Phiêu Lưu",
+    "durationMinutes": 159,
+    "rating": 7.6,
     "status": "NOW_SHOWING",
-    "description": "Phim hành động phiêu lưu khoa học viễn tưởng có thời lượng dài 158 phút.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "Trở lại Panem 24 năm trước những sự kiện của Đấu Trường Sinh Tử, câu chuyện bắt đầu vào buổi sáng diễn ra Lễ Chiêu Quân lần thứ 50. Đây cũng là Huyết trường Tứ phân lần thứ hai, nơi một thế hệ vật tế mới bị đẩy vào cuộc chơi sinh tử khắc nghiệt hơn bao giờ hết.",
+    "poster": "tmdb-1300968.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=Dr060OLTodE",
+    "sourceUrl": "https://www.themoviedb.org/movie/1300968"
   },
   {
     "title": "Wildwood: Lời Tiên Tri Của Khu Rừng",
-    "genre": "Hoạt hình, Phiêu lưu, Giả tưởng",
+    "genre": "Hoạt Hình, Giả Tượng, Phiêu Lưu",
     "durationMinutes": 132,
-    "rating": 0.0,
+    "rating": 8.3,
     "status": "NOW_SHOWING",
-    "description": "Phim hoạt hình phiêu lưu giả tưởng.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "Hành trình tuyệt vọng của một cô bé nhằm cứu em trai sơ sinh mở ra một cuộc phiêu lưu kỳ ảo đầy hiểm nguy trong khu rừng cấm, nơi có những sinh vật huyền bí, đồng minh đáng mến và kẻ thù đáng gờm, với số phận của cả một vương quốc bí ẩn đang bị đe dọa.",
+    "poster": "tmdb-791523.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=bJQGtSeLPII",
+    "sourceUrl": "https://www.themoviedb.org/movie/791523"
+  },
+  {
+    "title": "Bí Kíp Luyện Cướp",
+    "genre": "Hành Động, Hình Sự, Gây Cấn",
+    "durationMinutes": 122,
+    "rating": 6.7,
+    "status": "NOW_SHOWING",
+    "description": "Một băng cướp ngân hàng am hiểu mạng xã hội biến những phi vụ táo tợn thành màn trình diễn gây sốt trên mạng, không biết rằng danh tiếng đang kéo họ vào tầm ngắm của một đặc vụ FBI kỳ cựu và một kỹ sư phần mềm thiên tài. Khi vòng vây siết chặt, nhóm tội phạm vẫn liều lĩnh vượt mọi giới hạn để đánh cược tất cả cho vụ cướp tham vọng nhất.",
+    "poster": "tmdb-1437511.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=MVvWKh336m4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1437511"
+  },
+  {
+    "title": "Điểm Mù",
+    "genre": "Tài Liệu",
+    "durationMinutes": 175,
+    "rating": 8.3,
+    "status": "NOW_SHOWING",
+    "description": "Từng được tung hô với tham vọng thay đổi thế giới công nghệ, nữ founder này lại trở thành tâm điểm của một vụ lừa đảo đình đám khiến cả thế giới chấn động. Đằng sau lời hứa táo bạo và hình ảnh hào nhoáng ấy che giấu sự thật gì?",
+    "poster": "tmdb-1765072.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=IEx8D1Wb__U",
+    "sourceUrl": "https://www.themoviedb.org/movie/1765072"
+  },
+  {
+    "title": "Phim Street Fighter",
+    "genre": "Hành Động, Giả Tượng",
+    "durationMinutes": 120,
+    "rating": 6.5,
+    "status": "NOW_SHOWING",
+    "description": "Lấy bối cảnh năm 1993, Ryu và Ken, hai đấu sĩ từng xa cách bị kéo trở lại chiến đấu khi Chun-Li chiêu mộ họ tham gia giải Chiến Binh Thế Giới đầy khốc liệt. Nhưng đằng sau đó là một âm mưu chết chóc, buộc họ phải đối đầu với nhau và quá khứ của chính mình, nếu không tất cả sẽ CHẤM HẾT! Dưới sự chỉ đạo của đạo diễn Kitao Sakurai, Street Fighter mang những trận chiến game thùng lên màn ảnh rộng với các đòn thế quen thuộc cùng dàn nhân vật được yêu thích.",
+    "poster": "tmdb-1153576.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=2VCX5gvCwks",
+    "sourceUrl": "https://www.themoviedb.org/movie/1153576"
+  },
+  {
+    "title": "Cá Voi Nuốt Chửng",
+    "genre": "Gây Cấn",
+    "durationMinutes": 106,
+    "rating": 7.2,
+    "status": "NOW_SHOWING",
+    "description": "Một thợ lặn biển đang tìm kiếm hài cốt của người cha quá cố thì bị một con cá nhà táng dài 80 foot, nặng 60 tấn nuốt chửng, và chỉ còn 1 giờ để thoát ra trước khi cạn oxy. Sau khi gần như buông xuôi mạng sống, chàng trai trẻ bất ngờ tìm lại được lý do để tiếp tục sống ở nơi nguy hiểm và không tưởng nhất.",
+    "poster": "tmdb-1255833.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=1dyCLoB0-nA",
+    "sourceUrl": "https://www.themoviedb.org/movie/1255833"
+  },
+  {
+    "title": "Godzilla Trừ Không",
+    "genre": "Khoa Học Viễn Tưởng, Kinh Dị, Hành Động",
+    "durationMinutes": 135,
+    "rating": 7.6,
+    "status": "NOW_SHOWING",
+    "description": "War reduced Japan to zero, and Godzilla plunged it into minus. Two years have passed since then, and the country has faced agonizing struggles to achieve recovery and finally reclaim its daily life. Just as humanity managed to cling to a hard-won peace, a new threat strikes, crushing hope in an instant. There is no third time. Everything ends here.",
+    "poster": "tmdb-1381071.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=XbWoyfA44qA",
+    "sourceUrl": "https://www.themoviedb.org/movie/1381071"
+  },
+  {
+    "title": "Ramayana: Khởi Nguồn Một Huyền Thoại",
+    "genre": "Hành Động, Phiêu Lưu, Giả Tượng, Chính Kịch",
+    "durationMinutes": 195,
+    "rating": 7.4,
+    "status": "NOW_SHOWING",
+    "description": "Dựa trên sử thi cổ đại lừng danh được hàng tỷ người biết đến, tác phẩm Ramayana: Khởi Nguồn Một Huyền Thoại của Namit Malhotra kể về câu chuyện của Rama, một vị hoàng tử gắn liền với sự hy sinh và Ravana, một vị vua bất tử bị thôi thúc bởi lòng báo thù; cùng lời tiên tri đã gắn kết số phận của họ lại với nhau.",
+    "poster": "tmdb-656908.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=AYkPRN874m8",
+    "sourceUrl": "https://www.themoviedb.org/movie/656908"
   },
   {
     "title": "Hexed: Thế Giới Phép Thuật",
-    "genre": "Hoạt hình, Hài, Gia đình",
-    "durationMinutes": 110,
-    "rating": 0.0,
-    "ageRating": "P",
+    "genre": "Hoạt Hình, Phiêu Lưu, Giả Tượng, Gia Đình, Hài",
+    "durationMinutes": 103,
+    "rating": 6.5,
     "status": "NOW_SHOWING",
-    "description": "Phim hoạt hình hài hước, phiêu lưu và giả tưởng dành cho cả gia đình.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt",
-      "2D Lồng tiếng"
-    ]
-  },
-  {
-    "title": "Túy Đao Độc Hành",
-    "genre": "Hành động",
-    "durationMinutes": 92,
-    "rating": 0.0,
-    "ageRating": "T18",
-    "status": "NOW_SHOWING",
-    "description": "Phim hành động có thời lượng ngắn gọn 92 phút.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
-  },
-  {
-    "title": "Người Một Nhà",
-    "genre": "Chính kịch, Hình sự",
-    "durationMinutes": 110,
-    "rating": 0.0,
-    "ageRating": "T16",
-    "status": "NOW_SHOWING",
-    "description": "Phim chính kịch hình sự về những mối quan hệ trong một gia đình.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt - Anh"
-    ]
-  },
-  {
-    "title": "Look Back: Liệu Ta Có Dám Nhìn Lại",
-    "genre": "Chính kịch",
-    "durationMinutes": 100,
-    "rating": 0.0,
-    "ageRating": "T13",
-    "status": "NOW_SHOWING",
-    "description": "Phim chính kịch phát hành năm 2026.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "Một cô gái tuổi teen khác biệt phát hiện mình sở hữu những năng lực phép thuật bí mật. Khi sức mạnh ấy được giải phóng, cô bị cuốn vào một hành trình choáng ngợp qua thế giới ẩn giấu của các phù thủy.",
+    "poster": "tmdb-1538497.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=9ke5KSOUl-U",
+    "sourceUrl": "https://www.themoviedb.org/movie/1538497"
   },
   {
     "title": "Gặp Gỡ Thông Gia: Dâu Mới Trình Làng",
-    "genre": "Hài, Tình cảm",
-    "durationMinutes": 106,
-    "rating": 0.0,
-    "ageRating": "T13",
+    "genre": "Hài, Lãng Mạn",
+    "durationMinutes": 105,
+    "rating": 7.0,
     "status": "NOW_SHOWING",
-    "description": "Phim hài tình cảm Việt, khởi chiếu từ 27/11/2026.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "Henry, con trai của Greg Focker đưa bạn gái mình, một chuyên gia đàm phán con tin của FBI về ra mắt gia đình. Mọi chuyện bắt đầu trở nên rối rắm khi Henry tiết lộ kế hoạch cầu hôn, khiến Greg không khỏi lo lắng và kéo theo hàng loạt tình huống dở khóc dở cười.",
+    "poster": "tmdb-1400336.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=9CKu3WoMYCg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1400336"
+  },
+  {
+    "title": "Đêm Hung Tàn 2",
+    "genre": "Hành Động, Hài",
+    "durationMinutes": 110,
+    "rating": 6.8,
+    "status": "NOW_SHOWING",
+    "description": "Khi Ông Già Noel quên mất ý nghĩa thực sự của Giáng sinh, ông bất ngờ lạc vào một khu trung tâm thương mại đang bị bọn côn đồ đe dọa. Mất đi phép thuật, ông buộc phải tìm lại niềm tin vào lòng tốt con người và nhờ đến sự giúp sức của người mà chẳng kẻ xấu nào dám đối đầu: Bà Claus.",
+    "poster": "tmdb-1078446.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=FmM2giDwLAE",
+    "sourceUrl": "https://www.themoviedb.org/movie/1078446"
+  },
+  {
+    "title": "Khởi Nguyên Giáng Sinh",
+    "genre": "Chính Kịch, Gây Cấn",
+    "durationMinutes": 115,
+    "rating": 7.7,
+    "status": "NOW_SHOWING",
+    "description": "Khởi Nguyên Giáng Sinh theo chân hành trình sinh tử của bà Ma-ri-a và ông Giu-se khi phải chạy trốn khỏi cuộc truy sát tàn bạo của vua Hê-rô-đê - kẻ ra lệnh truy sát những trẻ thơ vô tội tại Bê-lem nhằm ngăn chặn sự xuất hiện của vị vua đã được tiên tri. Trước hiểm họa cận kề đang đe dọa Hài Nhi Giê-su, đôi vợ chồng trẻ buộc phải vượt qua hành trình đầy hiểm nguy, nơi đức tin, lòng can đảm và tình yêu thương bị thử thách đến tận cùng. Đón xem Khởi Nguyên Giáng Sinh tại rạp để trải nghiệm câu chuyện sử thi bi tráng đầy kịch tính về sự ra đời của Đấng Cứu Độ và hành trình bảo vệ hy vọng giữa bóng tối tàn khốc.",
+    "poster": "tmdb-1408207.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=lRF1Etsd4wo",
+    "sourceUrl": "https://www.themoviedb.org/movie/1408207"
+  },
+  {
+    "title": "Kamen Rider ZEZTZ: Nhiệm Vụ Từ Biệt",
+    "genre": "Hành Động, Khoa Học Viễn Tưởng",
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Liệu người anh hùng từng bảo vệ thế giới — Kamen Rider Zeztz — có thể thay đổi định mệnh tàn khốc đang chờ đợi mình trong giấc mơ tiên tri? Hay tất cả đã được định sẵn? Hãy tỉnh lại đi, Zeztz! Nhiệm vụ cuối cùng đang bắt đầu. Hãy bước vào rạp và chứng kiến câu chuyện được viết lại!",
+    "poster": "tmdb-1659696.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1659696"
+  },
+  {
+    "title": "Shaun the Sheep: \"Quái Lạ\" Ghé Nhà",
+    "genre": "Hoạt Hình, Khoa Học Viễn Tưởng, Hài, Gia Đình",
+    "durationMinutes": 81,
+    "rating": 7.2,
+    "status": "NOW_SHOWING",
+    "description": "Những chú cừu thông minh đã sẵn sàng cho một ngày bình thường… cho đến khi một vị khách không-mấy-bình-thường xuất hiện.",
+    "poster": "tmdb-1477104.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=daZMq0AyOMc",
+    "sourceUrl": "https://www.themoviedb.org/movie/1477104"
+  },
+  {
+    "title": "Ngọn Đồi Hoa Hồng Anh",
+    "genre": "Hoạt Hình, Chính Kịch",
+    "durationMinutes": 91,
+    "rating": 7.5,
+    "status": "NOW_SHOWING",
+    "description": "Bộ phim lấy bối cảnh Nhật Bản những năm 1960, nói về một cô gái tên Matsuzaki Umi sống cùng với gia đình trên đỉnh một ngọn đồi ở sát biển, cây Ngu Mỹ Nhân mọc rất nhiều trên ngọn đồi này và hằng ngày cô thường kéo cờ hiệu trong sân nhà vốn là đỉnh của ngọn đồi đó, cha của cô đã mất tích trong chiến tranh và những lá cờ hiệu cô kéo lên hằng ngày là dấu hiệu để nếu cha cô trở về từ biển có thể nhận ra nhà của mình. Cô đã gặp một nam sinh cùng học trong ngôi trường trung học với mình người muốn giữ và sửa chữa lại ngôi trường cũ thay vì phá bỏ và xây ngôi trường mới. Cô cũng có tình cảm với anh ta nhưng sau đó họ đã phát hiện ra 2 người có chung huyết thống..",
+    "poster": "tmdb-83389.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=a0DIxdy8CZA",
+    "sourceUrl": "https://www.themoviedb.org/movie/83389"
+  },
+  {
+    "title": "Look Back: Liệu Ta Có Dám Nhìn Lại",
+    "genre": "Chính Kịch",
+    "durationMinutes": 100,
+    "rating": 8.4,
+    "status": "NOW_SHOWING",
+    "description": "Câu chuyện kể về Fujino, nữ sinh năng động, được nhiều người yêu mến, và Kyomoto, cô gái sống khép kín với chứng lo âu xã hội nghiêm trọng. Cả hai có chung niềm đam mê sáng tác manga, dù ban đầu Fujino ganh tị với tài năng hội họa thiên bẩm của Kyomoto. Từ những trang truyện đầu tiên, họ dần trở nên thân thiết, cùng chia sẻ ước mơ và vượt qua những thử thách trên hành trình sáng tạo. Bộ phim khắc họa tình bạn sâu sắc giữa hai cô gái, đồng thời tái hiện quá trình trưởng thành và những thay đổi trong cuộc sống của họ.",
+    "poster": "tmdb-1591675.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=DeIUm7m_4q4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1591675"
+  },
+  {
+    "title": "Người, Tựa Một Vì Sao",
+    "genre": "Chính Kịch, Lãng Mạn",
+    "durationMinutes": 135,
+    "rating": 7.3,
+    "status": "NOW_SHOWING",
+    "description": "Kai Aono is a high school student. He transfers to a scenic island in the Seto Inland Sea from Kyoto. There, he meets high school student Akimi Inoue, who was born on the island and lives with her mother. They fall in love with each other, but they are forced to make a choice due to their own fates.",
+    "poster": "tmdb-1590933.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1590933"
+  },
+  {
+    "title": "Ma Mút Con Vượt Kỷ Băng Hà",
+    "genre": "Hoạt Hình, Phiêu Lưu, Gia Đình",
+    "durationMinutes": 90,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Fluffy the baby mammoth awakens after a thousand-year slumber in the icy desert and sets out to find his mother. They say she can be found in distant and mysterious Africa. But Africa is far away, and getting there is extremely difficult, and the baby mammoth's only companion is a chick named Tupik, who dreams of performing his rap at the \"Africa's Got Talent\" competition. Together, they must overcome numerous challenges: crossing the ocean on an ice floe, escaping from bloodthirsty crocodiles, defeating treacherous hyenas, performing their music in front of a wide variety of audiences, and, most importantly, learning to be friends and understanding that friendship means responsibility and support.",
+    "poster": "tmdb-1662293.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1662293"
+  },
+  {
+    "title": "Đơn Hàng Ma Ám",
+    "genre": "Kinh Dị, Bí Ẩn, Gây Cấn",
+    "durationMinutes": 98,
+    "rating": 6.0,
+    "status": "NOW_SHOWING",
+    "description": "Khi nhận hàng online trở thành án tử! Một nhóm sinh viên nhận được những kiện hàng bí ẩn không rõ nguồn gốc. Sự tò mò thôi thúc họ mở từng kiện hàng, nhưng cũng chính là lúc cơn ác mộng bắt đầu… Những cái chết kỳ dị liên tiếp xảy ra: thi thể bị đàn ong vây kín, tai nạn quái dị và sự mất kiểm soát tâm trí. Giữa vòng xoáy nghi kỵ, họ bàng hoàng nhận ra sự thật lạnh sống lưng: Mỗi lần nhận hàng đều có thể dẫn đến cái chết. Lời nguyền này đến từ đâu, ai là kẻ chủ mưu giật dây cho cuộc tàn sát đẫm máu? Một cuộc đua sinh tồn nghẹt thở, nơi lòng tin vỡ vụn và cái chết chực chờ sau mỗi lần mở đơn hàng online.",
+    "poster": "tmdb-1716222.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=iAAtCbIbGfU",
+    "sourceUrl": "https://www.themoviedb.org/movie/1716222"
+  },
+  {
+    "title": "Thiên Đường Tăm Tối",
+    "genre": "Gây Cấn, Chính Kịch, Khoa Học Viễn Tưởng",
+    "durationMinutes": 101,
+    "rating": 5.4,
+    "status": "NOW_SHOWING",
+    "description": "Thiên Đường Tăm Tối xoay quanh hành trình bi thương của So-young - một người mẹ bất ngờ mất đi đứa con của mình. Giữa nỗi đau tận cùng, So-young tìm thấy niềm an ủi khi kết nối với hình ảnh cậu con trai Sun-woo đã mất tích thông qua kính AR. Chín năm sau, điều tưởng như không thể xảy ra: Sun-woo thật sự trở về, nay đã là một chàng trai trưởng thành. Thế nhưng, cuộc đoàn tụ không mang đến hạnh phúc mà một lần nữa đẩy So-young vào tuyệt vọng khi người con trai trở về giờ đây xa lạ và lạnh lùng, trong khi phiên bản Sun-woo ảo lại ngày càng cần đến cô, buộc cô phải đối diện với lựa chọn đau đớn giữa thực tại và một thế giới được tạo nên từ ký ức.",
+    "poster": "tmdb-1584855.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=Yhdt5zJ1_Jc",
+    "sourceUrl": "https://www.themoviedb.org/movie/1584855"
+  },
+  {
+    "title": "하이브 치어링 파티",
+    "genre": "Nhạc",
+    "durationMinutes": 60,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "The heat of cheering for HYBE artists unfolds in cinemas! Sing along with your favorite HYBE Artists in 3D! A one-of-a-kind game-like cheering screening is coming, where fans can chant fan cheers and wave their light sticks while watching the music videos of BTS, SEVENTEEN, TOMORROW X TOGETHER, ENHYPEN, LE SSERAFIM, &TEAM, BOYNEXTDOOR, TWS, ILLIT, KATSEYE, aoen, CORTIS, and SANTOS BRAVOS on the big screen. Join this unforgettable celebration filled with diverse music, passionate fan energy, and a dazzling wave of Light Sticks!",
+    "poster": "tmdb-1797226.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=q0XKUFGn_M4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1797226"
+  },
+  {
+    "title": "Con Mắt Thứ Ba",
+    "genre": "Kinh Dị, Chính Kịch",
+    "durationMinutes": 125,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Một kẻ cuồng tín sau cơn đau đầu dữ dội phát hiện ra mình có một con mắt dọc trên trán. Những vụ sát nhân hàng loạt. Những hồn ma bóng quỷ lẩn khuất trong đời sống. Những nỗi sợ rình rập từ ám ảnh quá khứ. Sợi Chỉ Đỏ là gì, và sẽ kết nối tất cả như thế nào?",
+    "poster": "tmdb-1687863.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=ygQ2JIRJ0EU",
+    "sourceUrl": "https://www.themoviedb.org/movie/1687863"
+  },
+  {
+    "title": "Rosetta",
+    "genre": "Chính Kịch",
+    "durationMinutes": 95,
+    "rating": 7.1,
+    "status": "NOW_SHOWING",
+    "description": "17 tuổi và sống chật vật cùng người mẹ nghiện rượu trong khu nhà lưu động, Rosetta ở trong một cuộc chiến sinh tồn để giữ được công việc của mình, như để không trượt vào vực thẳm của những số phận xung quanh. Máy quay cầm tay của anh em Dardenne gần như theo sát nhân vật chính suốt bộ phim, từ chối mọi khoảng lùi của sự thương hại hay phán xét, buộc người xem cảm nhận trực tiếp các diễn tiến nội tâm của Rosetta.  ‘Một kiệt tác khép lại thế kỷ 20 và mở ra thế kỷ 21 - một tác phẩm mà nội dung tôn giáo và tâm linh đã vượt lên trên bối cảnh xã hội đầy bất ổn.’ (Tran Anh Hung)",
+    "poster": "tmdb-11489.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=woN2P4r65oA",
+    "sourceUrl": "https://www.themoviedb.org/movie/11489"
+  },
+  {
+    "title": "Người Gặp Thời",
+    "genre": "Lịch Sử, Chính Kịch",
+    "durationMinutes": 155,
+    "rating": 6.6,
+    "status": "NOW_SHOWING",
+    "description": "September 1940. Henri Marre arrives alone in Vichy as the authoritarian regime settles in. Broke, estranged from his family, and carrying copies of his self-published manifesto Notre Salut (Our Salvation), the 49-year-old is determined to secure what he believes is his rightful place in the new administration. In his writing, Henri sets out his patriotic convictions and his engineer’s methodology: efficiency above all. Claiming he wants to help save France after defeat, he does whatever is required to remain useful, serving the machinery of the new order with increasing skill. But he may be pursuing something more urgent: escape from his own ruin",
+    "poster": "tmdb-1318864.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1318864"
+  },
+  {
+    "title": "Amrum",
+    "genre": "Chính Kịch, Chiến Tranh",
+    "durationMinutes": 93,
+    "rating": 7.2,
+    "status": "NOW_SHOWING",
+    "description": "Trên đảo Amrum vào mùa xuân năm 1945, cậu bé Nanning mười hai tuổi săn hải cẩu, đánh cá ban đêm và làm việc trên đồng ruộng để giúp nuôi sống gia đình. Khi chiến tranh kết thúc, mẹ cậu rơi vào trầm cảm, và cậu phải đối mặt với những xung đột mới trong khi vật lộn để tìm ra con đường riêng của mình.",
+    "poster": "tmdb-1269644.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=-izT0MKkvZY",
+    "sourceUrl": "https://www.themoviedb.org/movie/1269644"
+  },
+  {
+    "title": "Bà Chúa Tuyết",
+    "genre": "Hoạt Hình, Gia Đình, Phiêu Lưu, Giả Tượng",
+    "durationMinutes": 85,
+    "rating": 6.0,
+    "status": "NOW_SHOWING",
+    "description": "Young Gerda sets off into the great unknown in search of her friend Kai, who has mysteriously vanished.",
+    "poster": "tmdb-1455670.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=Ld6vfl_49co",
+    "sourceUrl": "https://www.themoviedb.org/movie/1455670"
+  },
+  {
+    "title": "Kiến Lé Phiêu Lưu Ké",
+    "genre": "Hoạt Hình, Gia Đình, Giả Tượng, Phiêu Lưu, Hài",
+    "durationMinutes": 77,
+    "rating": 7.5,
+    "status": "NOW_SHOWING",
+    "description": "Giữa cơn hạn khốc liệt đe dọa cả đồng cỏ, 2 anh chàng kiến vụng về Arnie và Barney bất ngờ lao vào hành trình giải cứu tổ kiến theo cách chẳng ai dám trông cậy. Nhưng từ một loạt tình huống dở khóc dở cười, họ lại khám phá ra âm mưu trục lợi nguồn nước và cùng một siêu anh hùng muỗi bí ẩn trở thành những người hùng không ai ngờ tới.",
+    "poster": "tmdb-1365598.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=vbhTyM5E9QE",
+    "sourceUrl": "https://www.themoviedb.org/movie/1365598"
+  },
+  {
+    "title": "Siêu Cảnh Sát Vũ Trụ Gavan Infinity: Ngày Mặt Trời Rướm Lệ",
+    "genre": "Hành Động, Phiêu Lưu, Khoa Học Viễn Tưởng",
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Sử dụng sức mạnh của sự phẫn nộ, Gavan Infinity bước vào những trận chiến khốc liệt nhất. Nhưng phía sau ngọn lửa giận dữ ấy lại là một người hùng bao dung, sẵn sàng gánh chịu mọi đau đớn về phía mình để bảo vệ những người quan trọng. Gánh lấy nỗi đau từ quá khứ… liệu anh có thể tiếp tục chiến đấu?",
+    "poster": "tmdb-1659702.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1659702"
+  },
+  {
+    "title": "Người Một Nhà!",
+    "genre": "Hình Sự, Chính Kịch",
+    "durationMinutes": 110,
+    "rating": 6.5,
+    "status": "NOW_SHOWING",
+    "description": "“Dù trời có sập thì bố vẫn luôn ở đó” là thông điệp sẽ khiến nhiều khán giả phải rưng rưng khi xem bộ phim “Người Một Nhà!” tại rạp vào tháng 12 này. Vừa phát hiện con gái bị bạo lực học đường thì bi kịch lại liên tiếp ập tới khi ông bố đơn thân Jung-gu (Ryu Seung-ryong) phải chứng kiến cảnh con mình bị vu oan và cáo buộc là hung thủ giết bạn thân tại trường học.  Bằng tất cả sự quyết tâm và nỗ lực tìm ra hung thủ thật sự để có thể đưa con gái về nhà, Jung-gu trong quá trình điều tra đã phát hiện ra bí mật kinh hoàng gây ra quá khứ bi thương cho gia đình mình.",
+    "poster": "tmdb-665669.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=xhuc8DG3Krk",
+    "sourceUrl": "https://www.themoviedb.org/movie/665669"
+  },
+  {
+    "title": "Mavka: Thần Thoại Chưa Kể",
+    "genre": "Lãng Mạn, Giả Tượng, Chính Kịch, Kinh Dị",
+    "durationMinutes": 90,
+    "rating": 7.2,
+    "status": "NOW_SHOWING",
+    "description": "Mavka là một tiên nữ trong hồ nước - sinh vật trong rừng mang vẻ đẹp bí ẩn và sức quyến rũ chết người. Khi gặp Lukian, một nhà sinh học tài giỏi, cô nhận nhiệm vụ đưa anh về hồ của mình, nơi các nàng tiên cá và những tiên nữ khác đang chực chờ đánh cắp linh hồn con người. Tuy nhiên, thay vì đẩy Lukian vào bi kịch, Mavka đem lòng yêu anh. Khi tình cảm ngày càng sâu đậm, cô dần nhận ra rằng các nàng tiên sẽ bất chấp mọi điều để giữ cô lại với mặt tối của thế giới.  ‘Mavka: Thần Thoại Chưa Kể được thực hiện bởi đội ngũ đứng sau bộ phim hoạt hình đình đám Mavka: Khúc Hát Của Rừng, và tiếp tục mở rộng vũ trụ Mavka. Lần này, các nhà làm phim quay trở lại với nguyên tác thần thoại Ukraine đích thực: nơi các Mavka không phải là những nữ anh hùng trong cổ tích, mà là những sinh vật rừng đầy nguy hiểm và ma mị.’ (Mayfair Theatre)",
+    "poster": "tmdb-1459612.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1459612"
+  },
+  {
+    "title": "BTS World Tour 'Arirang' In São Paulo: Live Viewing",
+    "genre": "Nhạc",
+    "durationMinutes": 195,
+    "rating": 8.0,
+    "status": "NOW_SHOWING",
+    "description": "TRẢI NGHIỆM BTS WORLD TOUR 'ARIRANG' TẠI RẠP CHIẾU PHIM TRÊN TOÀN CẦU, TRUYỀN HÌNH TRỰC TIẾP TỪ SÃO PAULO, BRAZIL!  | THỨ BẢY - NGÀY 31.10.2026 | SUẤT 13:45 - TIẾP SÓNG SAU | SUẤT 17:30 - PHÁT LẠI | Đánh dấu chặng cuối hoành tráng của tour diễn tại Mỹ Latinh, đại nhạc hội quy mô chưa từng có này sẽ đưa nguồn năng lượng bùng nổ từ sân vận động chật kín khán giả tại Brazil thẳng lên màn ảnh rộng, để ARMY trên toàn thế giới cùng hòa mình vào khoảnh khắc đặc biệt của BTS.",
+    "poster": "tmdb-1770234.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1770234"
+  },
+  {
+    "title": "Bò Sữa Bay",
+    "genre": "Chính Kịch, Lãng Mạn, Hành Động, Giả Tượng",
+    "durationMinutes": 108,
+    "rating": 7.0,
+    "status": "NOW_SHOWING",
+    "description": "Trâu là một nông dân nghèo. Anh quyết định tiếp cận San, con gái ông chủ trang trại bò sữa để đánh cắp công thức bí mật nhằm cứu gia đình khỏi cảnh túng quẫn.",
+    "poster": "tmdb-1692603.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1692603"
+  },
+  {
+    "title": "Trại Giam Hạnh Phúc",
+    "genre": "Hài, Chính Kịch, Gia Đình",
+    "durationMinutes": 127,
+    "rating": 6.0,
+    "status": "NOW_SHOWING",
+    "description": "Trại Giam Hạnh Phúc - phim điện ảnh Việt Nam đầu tiên khai thác đời sống trong nhà tù, dự kiến khởi chiếu 20.11.2026",
+    "poster": "tmdb-1720229.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=gXfaBKCL9z4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1720229"
+  },
+  {
+    "title": "Ngày Con Còn Mẹ",
+    "genre": "Chính Kịch, Gia Đình",
+    "durationMinutes": 113,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Phim điện ảnh tâm lý gia đình của đạo diễn Vũ Ngọc Đãng.",
+    "poster": "tmdb-1752234.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=gihuep9BNSg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1752234"
+  },
+  {
+    "title": "Mẹ Mìn",
+    "genre": "Kinh Dị, Bí Ẩn, Gây Cấn, Giả Tượng",
+    "durationMinutes": 113,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "MẸ MÌN – một nhân vật bí ẩn – có khả năng ban phát điều ước cho mọi người, nhưng điều ước nào cũng sẽ đi kèm điều kiện của nó.",
+    "poster": "tmdb-1689157.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=XBKp2AWzqNY",
+    "sourceUrl": "https://www.themoviedb.org/movie/1689157"
+  },
+  {
+    "title": "세븐틴 월드 투어 '뉴_'",
+    "genre": "Nhạc, Tài Liệu",
+    "durationMinutes": 103,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Celebrating their 10th debut anniversary, SEVENTEEN embarks on a world tour fueled by their determination for a fresh start, just like the title 'NEW_'. With their unrivaled stage presence and explosive energy, SEVENTEEN once again proves their unlimited potential. Experience the blazing heat of the concert—bursting with each member’s unique charm—right on the big screen!",
+    "poster": "tmdb-1797200.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=q0XKUFGn_M4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1797200"
+  },
+  {
+    "title": "투모로우바이투게더 월드 투어 ‘액트 : 투모로우'",
+    "genre": "Nhạc, Tài Liệu",
+    "durationMinutes": 97,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Like shining stars, TOMORROW X TOGETHER’s fourth world tour 'ACT : TOMORROW' unfolds as a dazzling journey toward the tomorrow they promised together. From its beautiful storytelling to the stunning production and powerful live performances that captivated MOA around the world, experience the immersive energy of TOMORROW X TOGETHER’s spectacular world tour on the big screen!",
+    "poster": "tmdb-1688795.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=q0XKUFGn_M4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1688795"
+  },
+  {
+    "title": "Chị Chị Em Em 3",
+    "genre": "Lãng Mạn, Gây Cấn, Chính Kịch",
+    "durationMinutes": 122,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Giữa xã hội Bắc Bộ cũ đầy lễ giáo và những khuôn phép khắt khe, Thị Mầu – tiểu thư nổi tiếng tài sắc nhất vùng – bước vào một thế giới nơi tình yêu chưa bao giờ là chuyện của riêng hai người.  Những rung động bị che giấu, những mối quan hệ chồng chéo và những lựa chọn trái với khuôn phép dần tạo nên một mạng nhện tình cảm rối ren, nơi mỗi người đều có một bí mật, một toan tính và một người không thể gọi tên.  Khi tình yêu và danh dự không thể cùng tồn tại, liệu ai sẽ là người thoát khỏi mạng nhện ấy – và ai sẽ phải trả giá cho thứ tình cảm mình không thể cưỡng lại?",
+    "poster": "tmdb-1744848.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=T2agdzhXOaY",
+    "sourceUrl": "https://www.themoviedb.org/movie/1744848"
+  },
+  {
+    "title": "엔하이픈 월드 투어 ‘블러드 사가’",
+    "genre": "Nhạc, Tài Liệu",
+    "durationMinutes": 101,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "ENHYPEN’s ongoing world tour ‘BLOOD SAGA’ continues to captivate audiences around the world. Relive the unforgettable Seoul concert that marked the beginning of the ‘BLOOD SAGA’, where a mesmerizing dark fantasy comes to life. The members' fierce, synchronized choreography and a spectacular, breathtaking stage design emerge from the red glow and deep darkness. Experience the intense band-style sound and the unrivaled vampire universe that only ENHYPEN can deliver in cinemas!",
+    "poster": "tmdb-1785968.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=q0XKUFGn_M4",
+    "sourceUrl": "https://www.themoviedb.org/movie/1785968"
   },
   {
     "title": "Running Man Việt Nam 2026: Về Nhà",
-    "genre": "Giải trí",
+    "genre": "Hài, Chương Trình Truyền Hình",
     "durationMinutes": 181,
     "rating": 0.0,
     "status": "NOW_SHOWING",
-    "description": "Phiên bản điện ảnh của chương trình Running Man Việt Nam, thời lượng 181 phút.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "“As long as the memories remain, the home in our hearts will never be empty.”  A summer filled with countless adventures, endless races, and seemingly impossible dreams is finally drawing to a close. The R Family embarks on their final journey, where long-buried secrets begin to unravel, revealing truths beyond anyone’s imagination.  As the line between reality and the unimaginable begins to blur, will all seven members have the courage to face one final challenge together? And when everything is over, what truly awaits them at the finish line?",
+    "poster": "tmdb-1847857.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=bbRJnLaUHf8",
+    "sourceUrl": "https://www.themoviedb.org/movie/1847857"
   },
   {
-    "title": "Kumanthong: Quỷ Thắp Nhang",
-    "genre": "Kinh dị",
-    "durationMinutes": 103,
+    "title": "Phi Vụ Bông Tuyết Vàng",
+    "genre": "Hài, Hành Động, Gia Đình",
+    "durationMinutes": 85,
     "rating": 0.0,
-    "ageRating": "T18",
     "status": "NOW_SHOWING",
-    "description": "Phim kinh dị Thái Lan (tên gốc Midnight Incense) xoay quanh nghi thức thắp nhang đúng nửa đêm để giữ mạng.",
-    "poster": "",
-    "formats": [
-      "2D Phụ đề Việt"
-    ]
+    "description": "Giữa khung cảnh Giáng sinh xa hoa và rực rỡ, sự xuất hiện của Bông Tuyết Vàng cùng nhân vật bí ẩn trong bộ trang phục ông già Noel mở màn cho một phi vụ đầy bất ngờ, nơi những bí mật tưởng chừng đã ngủ quên dần được đánh thức…  Ai đang nắm giữ Bông Tuyết Vàng? Và điều gì sẽ xảy ra trong đêm Giáng sinh ấy?",
+    "poster": "tmdb-1830881.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1830881"
+  },
+  {
+    "title": "Bắt Cá Ba Tay",
+    "genre": "Lãng Mạn, Hài, Giả Tượng",
+    "durationMinutes": 115,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "Phim tình cảm lãng mạn, dự kiến khởi chiếu 04/12/2026",
+    "poster": "tmdb-1804242.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=R5t_0rwVWKs",
+    "sourceUrl": "https://www.themoviedb.org/movie/1804242"
+  },
+  {
+    "title": "Ngự Miêu Phá Án",
+    "genre": "Hoạt Hình, Bí Ẩn, Giả Tượng",
+    "durationMinutes": 97,
+    "rating": 6.3,
+    "status": "NOW_SHOWING",
+    "description": "Tại thành cổ Kim Lăng, Triển Ngao - cận vệ thân tín của Khấu Tướng Quân - cùng chàng thiếu niên Bao Chửng, Cẩm Mao Thử và Khấu Châu, con gái của Khấu Tướng Quân, hợp sức điều tra chân tướng, phá giải những vụ án bí ẩn và từng bước khám phá một âm mưu động trời.",
+    "poster": "tmdb-1329566.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=zFXDG7_fOOY",
+    "sourceUrl": "https://www.themoviedb.org/movie/1329566"
+  },
+  {
+    "title": "Án Mạng Karaoke",
+    "genre": "Hài, Bí Ẩn, Gây Cấn",
+    "durationMinutes": 96,
+    "rating": 6.0,
+    "status": "NOW_SHOWING",
+    "description": "One night, Mrs. Thuy’s ear-splitting karaoke pushes the entire neighborhood to the brink of insanity. But when she is suddenly murdered during a mountain pilgrimage, everyone becomes a suspect. Enter Tam - a young woman with a shady past - who is forced to take matters into her own hands. A rollercoaster of clues and tragicomic situations soon exposes the town's hidden secrets, from blind superstitions and bitter grudges to hilariously conflicting testimonies. As the elusive killer prepares to strike again, Tam must race against time to unmask the culprit before she becomes the next victim.",
+    "poster": "tmdb-1756422.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=N_jtjt1xb-o",
+    "sourceUrl": "https://www.themoviedb.org/movie/1756422"
+  },
+  {
+    "title": "Chuyện Tình Khau Vai",
+    "genre": "Lãng Mạn",
+    "durationMinutes": 116,
+    "rating": 0.0,
+    "status": "NOW_SHOWING",
+    "description": "The Legend of Khau Vai (or Khau Vai Love Story) is inspired by the legend of the Khau Vai Love Market nestled in the rocky mountains of Hà Giang. The film tells a poignant love story between Ba, a Nùng ethnic man, and Út, a Giáy ethnic woman. Often referred to as the \"Vietnamese Romeo & Juliet,\" their love has to overcome harsh traditional customs, class gaps, and prejudices passed down through generations. Set against majestic mountain landscapes, the two choose love despite the cruel twists of fate. More than a century later, the story of Khau Vai continues to be passed down through the highlands, becoming a beautiful symbol of sincere, loyal, and tolerant love—reminding us of the pure human bonds amidst the rocky plateau.",
+    "poster": "tmdb-1827213.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1827213"
+  },
+  {
+    "title": "Avengers: Ngày Tận Thế",
+    "genre": "Khoa Học Viễn Tưởng, Hành Động, Phiêu Lưu",
+    "durationMinutes": 165,
+    "rating": 7.6,
+    "status": "COMING_SOON",
+    "description": "Avengers: Doomsday theo chân những người hùng được yêu mến đến từ ba vũ trụ khác nhau, khi họ bị cuốn vào một hành trình va chạm sinh tử và phải đối mặt với một mối đe dọa mang tính sống còn chưa từng có trong lịch sử.",
+    "poster": "tmdb-1003596.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=msxsRECi7F8",
+    "sourceUrl": "https://www.themoviedb.org/movie/1003596"
+  },
+  {
+    "title": "Nhím Sonic 4",
+    "genre": "Hài, Hành Động, Gia Đình, Khoa Học Viễn Tưởng",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Just when life in Green Hills seems back to normal, a mysterious hammer-wielding hedgehog named Amy arrives to deliver a warning; Sonic's arch nemesis Dr. Robotnik is alive and planning to rewrite history in order to rule the world. Now it's up to Sonic and his friends, along with Shadow, to embark on a high-speed thrill ride through time to stop Robotnik and his seemingly unstoppable new creation.",
+    "poster": "tmdb-1401586.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=t2fW0V5vud8",
+    "sourceUrl": "https://www.themoviedb.org/movie/1401586"
+  },
+  {
+    "title": "Độc Phụ",
+    "genre": "Kinh Dị, Gây Cấn, Bí Ẩn",
+    "durationMinutes": 128,
+    "rating": 6.0,
+    "status": "COMING_SOON",
+    "description": "Follows a wealthy family whose polished exterior begins to crack when an ancient centipede spirit infiltrates their bloodline.",
+    "poster": "tmdb-1480276.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=Iho_Pe9VqkM",
+    "sourceUrl": "https://www.themoviedb.org/movie/1480276"
+  },
+  {
+    "title": "Chiến Tranh Giữa Các Vì Sao: Phần IV - Niềm Hy Vọng Mới",
+    "genre": "Phiêu Lưu, Hành Động, Khoa Học Viễn Tưởng",
+    "durationMinutes": 121,
+    "rating": 8.2,
+    "status": "COMING_SOON",
+    "description": "Luke Skywalker sống trên một trang trại ở hành tinh Tatooine bụi bặm cùng với cô và chú của anh. Luke là một thanh niên gan dạ và rất nóng lòng được trở thành một chiến binh nổi lọan. Lúc này, tên Darth Vader tàn bạo đã thôn tính cả thiên hà và đang hoàn thành một vũ khí hủy diệt khủng khiếp, Death Star. Công chúa Leia, người dẫn đầu phong trào nổi lọan, biết được kế họach này và tìm cách báo cho Obi-Wan Kenobi, một nhà tu hành già nua sống ẩn dật có sức mạnh phi thường. Vô tình tìm thấy mẩu tin báo nguy của công chúa dấu trong người máy R2D2, Luke lên đường tìm kiếm Obi-Wan Kenobi để hợp sức cùng nhau cứu công chúa cũng như giải thóat cả thiên hà...",
+    "poster": "tmdb-11.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=i-vsILeJ8_8",
+    "sourceUrl": "https://www.themoviedb.org/movie/11"
+  },
+  {
+    "title": "Jumanji: Thế Giới Đảo Chiều",
+    "genre": "Phiêu Lưu, Hài, Giả Tượng",
+    "durationMinutes": 121,
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Our heroes have escaped the ever-changing jungles of Jumanji before, but this time, the game comes home—as Jumanji breaks free of its console, unleashing its chaos into our world.",
+    "poster": "tmdb-1260649.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=nIw1O3zvOfE",
+    "sourceUrl": "https://www.themoviedb.org/movie/1260649"
+  },
+  {
+    "title": "Người Nhện: Vượt Xa Vũ Trụ Nhện",
+    "genre": "Hoạt Hình, Hành Động, Phiêu Lưu, Khoa Học Viễn Tưởng",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Giờ đây, khi Miles Morales bị truy lùng bởi mọi Spider-Man trong đa vũ trụ, Gwen cùng những người bạn thân thiết nhất cũng khó lòng cứu được cậu.",
+    "poster": "tmdb-911916.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=zfEh8ttmpgc",
+    "sourceUrl": "https://www.themoviedb.org/movie/911916"
+  },
+  {
+    "title": "Godzilla x Kong: Đại Chiến Siêu Tân Tinh",
+    "genre": "Khoa Học Viễn Tưởng, Hành Động, Phiêu Lưu",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "When crystalline meteors crash to Earth, rookie Monarch employee Jesse discovers they are the first sign of a far more dangerous cosmic threat. Alliances both human and Titan are tested as she convinces her superiors, including Titan veterinarian Trapper, to join forces with Godzilla and Kong against an impending global cataclysm. But when Kong is infected by an enemy hellbent on destroying Godzilla, Earth stands on the brink of annihilation.",
+    "poster": "tmdb-1288438.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=7-H5jiGZeTM",
+    "sourceUrl": "https://www.themoviedb.org/movie/1288438"
+  },
+  {
+    "title": "Phim Angry Birds 3",
+    "genre": "Phiêu Lưu, Hoạt Hình, Hài, Gia Đình",
+    "durationMinutes": 96,
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Red phải đối mặt với thử thách lớn nhất từ ​​trước đến nay: làm cha… trong khi vẫn phải giải cứu thế giới.",
+    "poster": "tmdb-1300926.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=FjYzudbOzlY",
+    "sourceUrl": "https://www.themoviedb.org/movie/1300926"
+  },
+  {
+    "title": "Ma Sói",
+    "genre": "Kinh Dị",
+    "durationMinutes": 120,
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Một câu chuyện rùng rợn về lòng tận tụy, sự đọa đày và ác quỷ ẩn sâu bên trong con người.",
+    "poster": "tmdb-1421903.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=CL1EFACsWag",
+    "sourceUrl": "https://www.themoviedb.org/movie/1421903"
+  },
+  {
+    "title": "Kỷ Băng Hà: Điểm Bùng Nổ",
+    "genre": "Phiêu Lưu, Hoạt Hình, Gia Đình, Hài",
+    "durationMinutes": 88,
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Một cuộc phiêu lưu điên cuồng ngập tràn khủng long và dung nham đưa Manny, Sid, Diego, Ellie, Scrat và cả bầy đến khám phá những góc chưa từng được biết tới của Thế Giới Thất Lạc đầy hiểm nguy.",
+    "poster": "tmdb-1384758.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=uYtay82EPfk",
+    "sourceUrl": "https://www.themoviedb.org/movie/1384758"
+  },
+  {
+    "title": "Biên Niên Sử Narnia: Cháu Trai Pháp Sư",
+    "genre": "Giả Tượng, Phiêu Lưu, Gia Đình",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Digory Kirke và Polly Plummer vô tình phát hiện ra những chiếc nhẫn ma thuật của người chú độc ác Andrew. Chiếc nhẫn đưa hai đứa trẻ du hành qua các thế giới song song, vô tình đánh thức phù thủy Jadis độc ác từ một hành tinh đang lụi tàn, và cuối cùng đặt chân đến một vùng đất trống rỗng, nơi chúng được chứng kiến sư tử Aslan dùng tiếng hát để khai sinh ra vương quốc Narnia.",
+    "poster": "tmdb-1147572.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=rUDxKRL2MPU",
+    "sourceUrl": "https://www.themoviedb.org/movie/1147572"
+  },
+  {
+    "title": "Không Đơn Độc",
+    "genre": "Hoạt Hình, Hài, Gia Đình, Lãng Mạn, Khoa Học Viễn Tưởng",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Một thợ máy tên lửa và một nhà thực vật học vũ trụ đang chuẩn bị cho một vụ phóng tên lửa mang tính cách mạng, họ vô tình nảy sinh tình cảm với nhau. Trong khi đó, ba người ngoài hành tinh bỏ trốn tìm nơi trú ẩn trong nhà thợ máy, tìm cách dùng tên lửa như một phương tiện trốn thoát.",
+    "poster": "tmdb-1718699.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=XP4GCk7IcuY",
+    "sourceUrl": "https://www.themoviedb.org/movie/1718699"
+  },
+  {
+    "title": "Hoảng, Đừng Loạn",
+    "genre": "Hình Sự, Gây Cấn",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Các điều tra viên cùng FBI chạy đua với thời gian để ngăn chặn một tên khủng bố mạng đeo mặt nạ ngựa. Hắn đe dọa toàn nhân loại và ra tối hậu thư: phải thanh trừng khỏi hệ thống những kẻ thuộc giới tinh hoa không chịu giúp đỡ người yếu thế.",
+    "poster": "tmdb-1397972.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=sjLK-uc_axg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1397972"
+  },
+  {
+    "title": "Man of Tomorrow",
+    "genre": "Hành Động, Khoa Học Viễn Tưởng, Phiêu Lưu",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Superman và Lex Luthor buộc phải bắt tay hợp tác để đối đầu với một mối đe dọa còn lớn hơn, vượt xa mọi thù hằn giữa họ.",
+    "poster": "tmdb-1523140.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1523140"
+  },
+  {
+    "title": "Huyền Thoại Zelda",
+    "genre": "Hành Động, Phiêu Lưu, Giả Tượng",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "A live-action adaptation of Nintendo's Legend of Zelda video game series.",
+    "poster": "tmdb-1177369.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1177369"
+  },
+  {
+    "title": "CoComelon: Phim Điện Ảnh",
+    "genre": "Hoạt Hình, Gia Đình, Phiêu Lưu, Giả Tượng, Hài",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "CoComelon, thương hiệu giải trí dành cho gia đình nổi tiếng toàn cầu của Moonbug Entertainment, sẽ lần đầu tiên bước lên màn ảnh rộng với CoComelon: Phim Điện Ảnh. Bộ phim mang đến chuyến phiêu lưu mới tràn ngập âm nhạc, tiếng cười, cảm xúc, cùng những điều mới mẻ đến từ những nhân vật quen thuộc. Bên cạnh đó, bộ phim còn là câu chuyện về hành trình tìm kiếm lòng dũng cảm, khám phá bản thân và nhận ra rằng mọi chuyến phiêu lưu đều sẽ trở nên tuyệt vời hơn khi có sự xuất hiện của tình bạn. CoComelon: Phim Điện Ảnh theo chân cậu bé JJ trong cuộc phiêu lưu vĩ đại nhất đời cậu, đó là ngày đầu tiên đến trường mẫu giáo. Thế nhưng khi vừa đến trường, JJ liền phát hiện chú gấu bông Boba yêu quý của mình đã bị thất lạc. Cậu cùng những người bạn bao gồm Cody, CeCe và Nina nhanh chóng lên đường tìm kiếm. Hành trình này đưa cả nhóm đến một vùng đất kỳ diệu do Công chúa Harmony cai trị, nơi có một quy tắc duy nhất. Đó là không được ca hát!",
+    "poster": "tmdb-1480503.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=-asbl5lBFUE",
+    "sourceUrl": "https://www.themoviedb.org/movie/1480503"
+  },
+  {
+    "title": "Vùng Đất Câm Lặng: Phần III",
+    "genre": "Kinh Dị, Khoa Học Viễn Tưởng, Gây Cấn",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "The third installment in the franchise. Plot TBA.",
+    "poster": "tmdb-1324923.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1324923"
+  },
+  {
+    "title": "Viên Đạn Cuối Cùng",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Bộ phim lấy cảm hứng từ cuộc đời và sự nghiệp của xạ thủ Hoàng Xuân Vinh.",
+    "poster": "tmdb-1752240.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1752240"
+  },
+  {
+    "title": "THỀ!",
+    "genre": "Gây Cấn, Kinh Dị, Chính Kịch",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Giữa thế giới showbiz đầy cám dỗ và dối trá, một nữ chuyên viên quan hệ công chúng tham vọng tung tin đồn ác ý nhằm hủy hoại danh tiếng của một nữ ca sĩ hàng đầu để thăng tiến. Nhưng khi lập lời thề bảo vệ bí mật, cô vô tình đánh thức một thực thể tà ác được sinh ra từ chính những lời dối trá của mình. Giữa vòng xoáy của những bí mật, bắt nạt trên mạng và văn hóa tẩy chay, cô phải đối mặt với cái giá kinh hoàng từ những gì mình đã gây ra.",
+    "poster": "tmdb-1794462.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1794462"
+  },
+  {
+    "title": "Hoàng Hậu Cuối Cùng",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Phim tái hiện một giai đoạn đặc biệt của triều Nguyễn, đồng thời khắc họa chân dung Nam Phương hoàng hậu - vị hoàng hậu cuối cùng trong lịch sử phong kiến Việt Nam.",
+    "poster": "tmdb-1688562.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1688562"
+  },
+  {
+    "title": "Trên Con Đường Mới",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Sau hơn 10 năm vắng bóng màn ảnh rộng, Trần Bảo Sơn trở lại với Trên Con Đường Mới trong cả ba vai trò đạo diễn - nhà sản xuất - diễn viên. Dự kiến ra rạp 01.01.2027.",
+    "poster": "tmdb-1790732.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=FXrzM2SzN0o",
+    "sourceUrl": "https://www.themoviedb.org/movie/1790732"
+  },
+  {
+    "title": "Người Mẹ Xấu",
+    "genre": "Hành Động, Gia Đình",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Nghệ sĩ Hồng Đào và Steven Nguyễn lần đầu hóa thân mẹ con trong phim Người Mẹ Xấu. Câu chuyện kể về hành trình đầy éo le và khốc liệt của hai mẹ con bị xếp vào thành phần “bất hảo” trong xã hội. Khi người con muốn hoàn lương, một ân oán của người mẹ khiến anh phải bước vào trận chiến dữ dội nhất.",
+    "poster": "tmdb-1713003.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1713003"
+  },
+  {
+    "title": "Cộng Trừ Nhân Chia",
+    "genre": "Kinh Dị, Gây Cấn, Chính Kịch, Bí Ẩn",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Phim điện ảnh học đường mang phong cách Dark Academia đầu tiên tại Việt Nam. Dự kiến khởi chiếu vào mùa xuân 2027.",
+    "poster": "tmdb-1751673.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1751673"
+  },
+  {
+    "title": "Lái Chị Vào Tim Em",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Dự án phim điện ảnh hài - tình cảm lãng mạn, dự kiến ra rạp 08.01.2027",
+    "poster": "tmdb-1824051.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1824051"
+  },
+  {
+    "title": "Yêu Sai Yêu Lại!",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Phim có sự góp mặt của Đỗ Nhật Hoàng và Mie, dự kiến ra rạp vào mùa Valentines 2027.",
+    "poster": "tmdb-1735223.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1735223"
+  },
+  {
+    "title": "Huyết Thống",
+    "genre": "Kinh Dị, Chính Kịch",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Tội ác có thể chôn vùi 12 năm, nhưng nghiệp báo thì không bao giờ ngủ yên. Khi tình thân hóa thành gông cùm trói buộc, mọi khao khát cứu chuộc đứa trẻ của bác sĩ Tâm (Quách Ngọc Ngoan), thầy pháp Liêm (Quang Tuấn) và người mẹ Thương (Lan Phương) đều trở nên vô nghĩa.",
+    "poster": "tmdb-1773490.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1773490"
+  },
+  {
+    "title": "Thám tử Kiên: Lời nguyền Hoàng kim",
+    "genre": "Chính Kịch, Bí Ẩn, Kinh Dị, Phiêu Lưu",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Khi đang điều tra cái chết bí ẩn tại tửu lầu Thanh Trúc, Thám Tử Kiên vô tình phát hiện một lời nguyền man rợ đang khiến cả kinh thành nhuốm máu. Đằng sau lời nguyền đó là một sứ mệnh mà Kiên cũng chưa từng nghĩ đến.",
+    "poster": "tmdb-1748399.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1748399"
+  },
+  {
+    "title": "Mật Mã Đông Dương",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Một bộ phim của Điện ảnh Công an Nhân dân. Dự kiến khởi chiếu 30/04/2027.",
+    "sourceUrl": "https://www.themoviedb.org/movie/1673399"
+  },
+  {
+    "title": "Vùng trời lửa",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "VÙNG TRỜI LỬA - GIAI THOẠI LỊCH SỬ VỀ SỰ KIỆN NÉM BOM DINH ĐỘC LẬP 1975  Lần đầu tiên đề tài không quân và đời sống phi công quân sự Việt Nam được khai thác trên màn ảnh rộng trong VÙNG TRỜI LỬA.  Bộ phim sẽ tái hiện giai thoại lịch sử tráng lệ về sự kiện chiến sĩ phi công Nguyễn Thành Trung ném bom vào Dinh Độc Lập tháng 4/1975.  VÙNG TRỜI LỬA dự kiến ra rạp dịp lễ 30.04.2027.",
+    "sourceUrl": "https://www.themoviedb.org/movie/1692957"
+  },
+  {
+    "title": "Loạn Thế",
+    "genre": "Hành Động, Chính Kịch, Phiêu Lưu",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Giữa thời loạn 12 Trấn Chủ, khi thổ phỉ hoành hành và dân lành rơi vào cảnh lầm than, một nhóm nghĩa sĩ tự do đã đứng lên. Không chức tước, chẳng binh quyền, mỗi người mang một quá khứ riêng nhưng chung một ý chí: Cầm kiếm cứu người và đối đầu trực diện với thế lực Hắc Lang Hội.",
+    "poster": "tmdb-1714304.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=TCp3xkxSs8I",
+    "sourceUrl": "https://www.themoviedb.org/movie/1714304"
+  },
+  {
+    "title": "Nhất Quỷ Nhì Ma",
+    "genre": "Kinh Dị, Chính Kịch",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Lấy cảm hứng từ những truyền thuyết đô thị học đường đầy ám ảnh, Nhất Quỷ Nhì Ma xoay quanh An (Phạm Hà Minh Thư), nữ sinh mới chuyển đến trường Trí Thiện và được xếp ngồi vào chiếc bàn từng thuộc về Sương (Khazsak) – nữ sinh đã qua đời trong một cái chết bí ẩn.  Từ đây, An liên tục chứng kiến những hiện tượng tâm linh kỳ quái, bị cuốn vào lời nguyền chết chóc cùng hàng loạt bí mật đen tối ẩn giấu sau vẻ ngoài bình thường của ngôi trường. An không còn là chính mình. Thân xác cô trở thành công cụ trả thù tàn bạo dưới sự thao túng, biến không khí trường học thành cơn ác mộng đẫm máu. Liệu An có thể thức tỉnh để phá vỡ giao ước quỷ dữ, hay sẽ vĩnh viễn đánh mất linh hồn mình trong đêm tối!",
+    "poster": "tmdb-1859797.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=8untGwjhtYQ",
+    "sourceUrl": "https://www.themoviedb.org/movie/1859797"
+  },
+  {
+    "title": "Nữ biệt động Sài Gòn",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Tác phẩm xoay quanh câu chuyện về tình thân trong nghịch cảnh. Nhân vật trung tâm là Giang và Gấm, hai chị em ruột lạc nhau trong chiến tranh. Ngày gặp lại, họ phát hiện ra cả hai giờ ở hai đầu chiến tuyến. Giữa những tình huống ngàn cân treo sợi tóc, họ đứng giữa nhiều giằng xé khi phía bên kia là máu mủ tình thân.",
+    "sourceUrl": "https://www.themoviedb.org/movie/1688548"
+  },
+  {
+    "title": "BỘ ĐÔI SIÊU LẦY",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Sang Hàn Quốc tìm vợ, Thiên Minh (Kiều Minh Tuấn) tình cờ gặp Báu (Lê Dương Bảo Lâm), một anh đồng hương lắm chiêu cũng đang đi tìm người thương. Tưởng có bạn đồng hành thì dễ hơn, ai ngờ càng giúp nhau, cả hai càng lún sâu vào những chuyện dở khóc dở cười.",
+    "poster": "tmdb-1857446.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1857446"
+  },
+  {
+    "title": "Chuyến Đi Nhớ Đời",
+    "genre": "Chính Kịch",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "Từ một chuyến đi biển định mệnh, Hoàng và cậu con trai tinh nghịch An bị cuốn vào cơn bão, mắc kẹt trên hoang đảo và buộc phải cùng nhau sinh tồn. Giữa thiên nhiên khắc nghiệt, những tình huống dở khóc dở cười, cả hai bắt đầu một hành trình không chỉ để tìm đường về nhà, mà còn để tìm lại nhau. Một người muốn về nhà, một người muốn ở lại. Liệu hành trình của họ sẽ đi về đâu?",
+    "poster": "tmdb-1716710.jpg",
+    "trailerUrl": "https://www.youtube.com/watch?v=fuExUoaBzX8",
+    "sourceUrl": "https://www.themoviedb.org/movie/1716710"
+  },
+  {
+    "title": "Gà Lavabo",
+    "genre": "Hài, Chính Kịch, Lịch Sử",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "The 1968 USAID foreign exchange group of South Vietnamese students attempt to adjust to life in a turbulent United States.",
+    "poster": "tmdb-1293313.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1293313"
+  },
+  {
+    "title": "Ba",
+    "genre": "Chính Kịch, Gia Đình",
+    "rating": 0.0,
+    "status": "COMING_SOON",
+    "description": "As his grandfather falls ill back home, a Vietnamese writer and his emotionally distant father explore the complexities of their relationship and masculinity before it's too late.",
+    "poster": "tmdb-1559266.jpg",
+    "sourceUrl": "https://www.themoviedb.org/movie/1559266"
   }
 ]

@@ -17,7 +17,7 @@ export default function Home() {
   useEffect(() => {
     api.get('/movies' + qs({ status: tab }))
       .then((list) => {
-        const gs = [...new Set(list.map((m) => m.genre).filter(Boolean))];
+        const gs = [...new Set(list.flatMap((m) => (m.genre || '').split(', ')).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'vi'));
         setAllGenres(gs);
         if (tab === 'NOW_SHOWING' && list.length > 0) {
           const top = [...list].sort((a, b) => (b.rating || 0) - (a.rating || 0))[0];
@@ -88,7 +88,7 @@ export default function Home() {
               <h3>{spotlight.title}</h3>
               <p className="meta">
                 {spotlight.ageRating && <span className="tag accent">{spotlight.ageRating}</span>}
-                <span className="muted small">{spotlight.genre} · {spotlight.durationMinutes} phút</span>
+                <span className="muted small">{[spotlight.genre, spotlight.durationMinutes && spotlight.durationMinutes + ' phút'].filter(Boolean).join(' · ')}</span>
                 {spotlight.rating > 0 && <span className="gold small">★ {spotlight.rating}</span>}
               </p>
               <p className="hero-spotlight-desc">{spotlight.description}</p>
@@ -158,7 +158,7 @@ export default function Home() {
                   {m.rating > 0 && <span className="gold small" style={{ marginLeft: 'auto' }}>★ {m.rating}</span>}
                 </p>
                 <h3>{m.title}</h3>
-                <p className="muted small" style={{ margin: 0 }}>{m.durationMinutes} phút</p>
+                <p className="muted small" style={{ margin: 0 }}>{m.durationMinutes ? m.durationMinutes + ' phút' : 'Chưa có thời lượng'}</p>
               </div>
             </Link>
           ))}

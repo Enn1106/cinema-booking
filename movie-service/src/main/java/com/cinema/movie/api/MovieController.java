@@ -50,7 +50,7 @@ public class MovieController {
         String key = q == null ? "" : fold(q);
         return movies.findAll(Sort.by(Sort.Direction.DESC, "id")).stream()
                 .filter(m -> status == null || status.isBlank() || status.equals(m.status))
-                .filter(m -> genre == null || genre.isBlank() || genre.equalsIgnoreCase(m.genre))
+                .filter(m -> genre == null || genre.isBlank() || (m.genre != null && List.of(m.genre.toLowerCase(Locale.ROOT).split(", ")).contains(genre.trim().toLowerCase(Locale.ROOT))))
                 .filter(m -> key.isEmpty() || fold(m.title).contains(key))
                 .toList();
     }

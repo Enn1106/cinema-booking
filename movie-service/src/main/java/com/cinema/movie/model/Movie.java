@@ -34,5 +34,12 @@ public class Movie {
     @Column(nullable = false)
     public String status = "NOW_SHOWING";
 
+    /** Trang TMDB của phim (do MovieSync tạo). Null nghĩa là phim nhập tay, đồng bộ không đụng tới. */
+    @Column(length = 500)
+    public String sourceUrl;
+
+    /** Lần đồng bộ gần nhất. */
+    public Instant syncedAt;
+
     public Instant createdAt = Instant.now();
 }

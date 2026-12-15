@@ -51,7 +51,7 @@ export default function MovieDetail() {
           <p className="meta">
             {movie.ageRating && <span className="tag accent">{movie.ageRating}</span>}
             {movie.genre && <span className="tag">{movie.genre}</span>}
-            <span className="muted">{movie.durationMinutes} phút</span>
+            {movie.durationMinutes && <span className="muted">{movie.durationMinutes} phút</span>}
             {movie.rating > 0 && <span className="gold">★ {movie.rating} / 10</span>}
           </p>
           <p className="desc">{movie.description || 'Chưa có mô tả chi tiết cho phim này.'}</p>

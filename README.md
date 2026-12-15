@@ -1,9 +1,116 @@
-# Ci Gi Vi - Đặt vé xem phim (SOA, Spring Boot + React, SQL Server)
+# Ci Gi Vi - Đặt vé xem phim
 
-Hệ thống đặt vé xem phim theo kiến trúc hướng dịch vụ, xây theo khuôn của mẫu HomeFinder
-(API Gateway + các dịch vụ REST độc lập + React), **cơ sở dữ liệu là Microsoft SQL Server**.
+Web đặt vé xem phim theo kiến trúc hướng dịch vụ (SOA): Spring Boot, React, SQL Server. Đồ án học tập, phi thương mại.
 
-## 1. Kiến trúc
+## 1. Chạy nhanh bằng Docker (khuyên dùng)
+
+Chỉ cần [Docker Desktop](https://www.docker.com/products/docker-desktop/), chạy giống nhau trên Windows và macOS. Không cần cài Java, Maven, Node hay SQL Server.
+
+```
+copy .env.example .env
+docker compose up --build -d
+```
+
+Trên macOS/Linux, thay `copy` bằng `cp`. Lần đầu cần mạng và mất một lúc để tải thư viện.
+
+| Địa chỉ | Nội dung |
+|---|---|
+| http://localhost:3000 | Trang web |
+| http://localhost:8080/swagger.html | Tài liệu API |
+| `localhost,14333` | SQL Server, mở bằng SSMS (user `sa`, mật khẩu là `DB_PASSWORD` trong `.env`) |
+
+**Tài khoản demo** (mật khẩu chung `Demo@123`):
+
+| Email | Vai trò |
+|---|---|
+| admin@demo.vn | ADMIN |
+| user@demo.vn | USER |
+| user2@demo.vn | USER (để thử đặt trùng ghế) |
+
+**Lệnh thường dùng:**
+
+| Việc | Lệnh |
+|---|---|
+| Mở / tắt, giữ dữ liệu | `docker compose up -d` / `docker compose down` |
+| Chạy lại sau khi pull hoặc sửa code | `docker compose up --build -d` |
+| Xem thông báo cập nhật phim | `docker compose logs -f movie-service` |
+| Xóa toàn bộ dữ liệu, làm lại từ đầu | `docker compose down -v` rồi `docker compose up -d` |
+
+**Biến trong `.env`** (không commit file này):
+
+| Biến | Ý nghĩa | Mặc định |
+|---|---|---|
+| `DB_PASSWORD` | Mật khẩu `sa`. Đổi sau khi đã tạo DB thì phải xóa dữ liệu làm lại | `Cinema@12345` |
+| `TMDB_TOKEN` | Token để tự cập nhật phim (mục 2) | trống |
+| `MOVIE_SYNC` | `false` để tắt tự cập nhật phim | `true` |
+| `MSSQL_PORT` | Cổng SQL Server trên máy bạn | `14333` |
+| `HOLD_MINUTES` | Số phút giữ ghế chờ thanh toán | `10` |
+| `JWT_SECRET`, `INTERNAL_TOKEN` | Khóa bảo mật, phải đổi nếu đưa lên mạng | giá trị demo |
+
+## 2. Dữ liệu phim
+
+```
+Mở movie-service
+  1. Nạp data/movies.json vào DB       -> có phim ngay, không cần mạng
+  2. Chạy ngầm, cập nhật từ TMDB       -> cần mạng và TMDB_TOKEN
+```
+
+Clone về là có sẵn phim và poster. Không có token thì web vẫn chạy bình thường, chỉ không tự cập nhật phim.
+
+**Bật tự cập nhật:** lấy **API Read Access Token** tại https://www.themoviedb.org/settings/api, điền vào `TMDB_TOKEN` trong `.env`, rồi chạy `docker compose up -d`. Theo dõi ở log của `movie-service` (in không dấu để không lỗi chữ trên Windows):
+
+| Thông báo | Ý nghĩa |
+|---|---|
+| `CAN BAT MANG` | Đang cập nhật, giữ mạng và đừng tắt service |
+| `MAT MANG` | Chưa xong, tự thử lại mỗi 30 giây |
+| `HOAN TAT` | Đã xong, có thể tắt mạng |
+| `CHUA CO TMDB_TOKEN` | Không cập nhật, dùng phim có sẵn |
+| `DONG BO PHIM DUNG` | Lỗi cần xử lý, lý do ghi ngay bên dưới (thường là sai token) |
+
+**Quy tắc:**
+- Phim vừa cập nhật trong 24 giờ được bỏ qua. Phim rời danh sách TMDB chuyển sang `ENDED`, không bị xóa.
+- Phim thêm tay không bị ghi đè. Phim từ TMDB mà sửa tay thì **bị ghi đè** ở lần cập nhật sau.
+- TMDB không có đủ mọi phim đang chiếu, chưa có phân loại độ tuổi ở Việt Nam, và thiếu thời lượng của một số phim. Bổ sung ở trang Quản trị khi cần.
+- Rạp, suất chiếu và giá vé là dữ liệu minh họa, không phải lịch thật. Suất chiếu cho 5 ngày tới được sinh khi khởi động, nếu không còn suất nào sắp tới.
+
+**Chia sẻ danh sách phim mới cho nhóm:**
+1. Đăng nhập admin, vào Quản trị, tab **Phim**, bấm **Xuất movies.json**.
+2. Chép đè lên `data/movies.json`, rồi commit cả thư mục `data/`.
+3. Bạn khác pull về và khởi động lại: phim mới được thêm vào. Muốn cập nhật cả phim đã có thì dùng **Nhập movies.json**.
+
+Thiết kế và kết quả kiểm thử: xem [báo cáo pipeline](docs/bao-cao-pipeline-phim.md).
+
+**Bản quyền:** điều khoản TMDB không cho lưu dữ liệu quá 6 tháng, và bắt buộc giữ logo cùng câu ghi nguồn ở cuối trang web. Poster thuộc nhà phát hành, không dùng cho mục đích thương mại.
+
+## 3. Chạy không dùng Docker (để lập trình)
+
+Cần JDK 17 trở lên, Node.js 20 trở lên và SQL Server.
+
+**Bước 1. Chuẩn bị SQL Server**, chọn một trong hai cách:
+
+- **Dùng SQL Server trong Docker:** chạy `docker compose up -d mssql db-init`, rồi đặt biến môi trường `DB_PORT=14333` cho 4 dịch vụ user, movie, booking, notification.
+- **Dùng SQL Server cài trên máy** (2019 trở lên, bản Express hoặc Developer):
+  1. SSMS, chuột phải server, Properties, Security, chọn **SQL Server and Windows Authentication mode**.
+  2. *SQL Server Configuration Manager*, Protocols, bật **TCP/IP**. Trong IP Addresses, mục IPAll, đặt TCP Port = 1433.
+  3. Chạy `db/setup-sa.sql` trong SSMS để đặt mật khẩu `sa`, rồi khởi động lại dịch vụ SQL Server.
+  4. Chạy `db/init.sql` để tạo 4 database. Bảng do Hibernate tự tạo.
+
+Nếu mật khẩu `sa` khác mặc định, đặt biến môi trường `DB_PASSWORD` cho từng dịch vụ. Khi chạy ngoài Docker, từ file `.env` chỉ có `TMDB_TOKEN` được tự đọc.
+
+**Bước 2. Chạy backend:** mở `pom.xml` ở thư mục gốc bằng IntelliJ, rồi chạy lần lượt `UserServiceApplication`, `NotificationServiceApplication`, `MovieServiceApplication`, `BookingServiceApplication`, `GatewayApplication`.
+Trên Windows có sẵn `mvn`, có thể chạy `start-all.bat` để mở tất cả cùng lúc.
+
+**Bước 3. Chạy giao diện:**
+```
+cd frontend
+npm install
+npm run dev
+```
+Mở http://localhost:3000.
+
+**Làm lại dữ liệu:** tắt movie, booking, notification, chạy `db/reset.sql` trong SSMS rồi bật lại. Lệnh này **xóa phim, rạp, suất chiếu, đơn vé và thông báo**, giữ lại tài khoản.
+
+## 4. Kiến trúc
 
 ```
 Trình duyệt (React :3000)
@@ -32,7 +139,7 @@ Nguyên tắc SOA áp dụng: database riêng cho từng dịch vụ (không tru
 hợp đồng OpenAPI của mỗi dịch vụ gom ở `/swagger.html`, thông báo lỗi chung `{status, code, message}`,
 và kết nối lỏng: Notification lỗi thì đơn vẫn được tạo, Movie lỗi thì Booking trả 503 rõ ràng.
 
-## 2. Nghiệp vụ chính
+## 5. Nghiệp vụ chính
 
 **Đặt vé:** chọn phim, chọn suất, chọn ghế (tối đa 8), giữ ghế 10 phút (`HOLD_MINUTES`), thanh toán giả lập, nhận mã vé.
 
@@ -56,90 +163,7 @@ Gọi lại khi đơn đã thanh toán trả về đơn cũ, không tạo giao d
 
 **Phân quyền:** khách xem phim và sơ đồ ghế không cần đăng nhập; đặt vé cần đăng nhập; chỉ ADMIN được quản lý phim, rạp, suất chiếu, xem thống kê và soát vé.
 
-## 3. Tài khoản demo (mật khẩu chung `Demo@123`)
-
-| Email | Vai trò |
-|---|---|
-| admin@demo.vn | ADMIN |
-| user@demo.vn | USER |
-| user2@demo.vn | USER (dùng để thử đặt trùng ghế) |
-
-Dữ liệu mẫu do `DataSeeder` nạp khi dịch vụ chạy lần đầu (đặt `SEED=false` để tắt): 13 phim, **2 rạp (Ci Gi Vi Hà Đông và Ci Gi Vi Cầu Giấy)**
-và suất chiếu của 5 ngày tới.
-
-- **Phim:** danh sách lấy theo lịch chiếu của các cụm rạp CGV trên Moveek và báo chí (tình trạng ngày 12/12/2026): tên phim, thể loại, thời lượng, phân loại độ tuổi.
-  Phần mô tả do nhóm tự viết ngắn gọn. Riêng thời lượng của *Trại Giam Hạnh Phúc* (120 phút) là số ước lượng vì nguồn không ghi.
-  Chưa có phim "Sắp chiếu" nào vì nguồn không liệt kê, hãy thêm ở trang Quản trị.
-- **Rạp:** địa chỉ mới ghi ở mức quận (Hà Đông, Cầu Giấy). Hãy cập nhật số nhà, tên đường ở Quản trị, tab Rạp chiếu.
-- **Suất chiếu và giá vé:** là dữ liệu minh họa sinh tự động, không phải lịch chiếu hay giá vé thật của bất kỳ hệ thống rạp nào.
-- Không có ảnh poster đi kèm; xem mục 3a để thêm poster. Dự án này là sản phẩm học tập, không liên kết với CGV.
-
-### 3a. Nhập dữ liệu và poster cho cả nhóm
-
-Dữ liệu phim và poster nằm trong thư mục `data/` của repo (xem `data/README.md`), nên cả nhóm dùng chung qua Git:
-
-1. Đăng nhập `admin@demo.vn`, Quản trị, tab **Phim**, điền thông tin, bấm **Chọn ảnh từ máy** để tải poster (JPG, PNG, WEBP, tối đa 5 MB). Ảnh lưu vào `data/posters/`.
-2. Bấm **Xuất movies.json**, lưu đè lên `data/movies.json`.
-3. `git add data/`, commit, push.
-4. Thành viên khác pull về và khởi động lại `movie-service`: phim mới và poster tự xuất hiện. Muốn cập nhật cả phim đã có sẵn: tab Phim, **Nhập movies.json**.
-
-Có thể sửa tay `data/movies.json` (trường `poster` là tên tệp trong `data/posters/` hoặc link https). Khi khởi động, hệ thống chỉ thêm phim chưa có, không ghi đè phim đã có.
-Dùng poster chính thức hoặc ảnh nhóm tự thiết kế; không công khai ảnh poster lên mạng khi chưa được phép.
-
-### 3b. Đặt lại dữ liệu mẫu (khi đã chạy bản cũ)
-
-Nếu database đã có dữ liệu của bản trước (3 rạp, phim giả lập), bộ nạp sẽ không ghi đè. Làm như sau:
-tắt `movie-service`, `booking-service`, `notification-service`, mở `db/reset.sql` trong SSMS rồi Execute (xóa và tạo lại 3 database này, giữ nguyên tài khoản), sau đó bật lại các dịch vụ.
-
-## 4. Cài SQL Server (một lần)
-
-Cần SQL Server 2019 hoặc mới hơn (bản **Express** hoặc **Developer** miễn phí) và, nên có, **SSMS** để xem dữ liệu.
-
-1. Bật xác thực hỗn hợp: SSMS, chuột phải server, Properties, Security, chọn **SQL Server and Windows Authentication mode**.
-2. Bật TCP/IP cổng 1433: mở *SQL Server Configuration Manager*, SQL Server Network Configuration, Protocols, **TCP/IP = Enabled**
-   (Properties, IP Addresses, mục IPAll: TCP Port = 1433). Với bản Express, đây thường là instance `SQLEXPRESS`: bật thêm dịch vụ *SQL Server Browser* hoặc đặt cổng cố định 1433 như trên.
-3. Đặt mật khẩu cho `sa` trùng mật khẩu mặc định của project: mở `db/setup-sa.sql` trong SSMS (kết nối Windows Authentication), bấm Execute.
-4. **Khởi động lại dịch vụ SQL Server** (Services, "SQL Server (...)", Restart).
-5. Tạo 4 database: mở `db/init.sql` trong SSMS rồi Execute (hoặc `sqlcmd -S localhost -U sa -P Cinema@12345 -C -i db/init.sql`).
-
-Bảng được Hibernate tạo tự động khi các dịch vụ khởi động lần đầu. Chuỗi tiếng Việt lưu bằng `NVARCHAR` (`hibernate.use_nationalized_character_data`).
-Nếu dùng mật khẩu `sa` khác, đặt biến môi trường `DB_PASSWORD` (xem mục 5). Nếu SQL Server không ở `localhost:1433`, đặt `DB_HOST` và `DB_PORT`.
-
-## 5. Chạy trong IntelliJ (không cần Docker)
-
-Cần JDK 17 và Node.js 20 trở lên (cho giao diện).
-
-1. IntelliJ: File, Open, chọn **`pom.xml` ở thư mục gốc** (Open as Project). Maven sẽ nạp cả 5 dịch vụ. Bật *Settings, Build, Compiler, Annotation Processors* nếu IDE yêu cầu.
-2. Chạy lần lượt các class `main` (nút mũi tên xanh):
-   `UserServiceApplication`, `NotificationServiceApplication`, `MovieServiceApplication`, `BookingServiceApplication`, rồi `GatewayApplication`.
-   Mỗi dịch vụ in `Started ...Application` khi sẵn sàng. Nếu `sa` có mật khẩu khác: Run, Edit Configurations, từng dịch vụ, *Modify options*, *Environment variables*, thêm `DB_PASSWORD=<mật khẩu>`.
-3. Giao diện web: mở terminal trong thư mục `frontend`:
-   ```
-   npm install
-   npm run dev
-   ```
-   Mở http://localhost:3000 (Vite tự chuyển `/api` tới Gateway :8080).
-4. Kiểm tra: http://localhost:8080/swagger.html (tài liệu API), hoặc mở `docs/api.http` trong IntelliJ rồi bấm chạy từng request.
-
-Nếu máy có `mvn` và `sqlcmd`, bạn có thể chạy `start-all.bat` ở thư mục gốc để mở tất cả cùng lúc.
-
-## 6. Chạy bằng Docker (khi máy đủ dung lượng)
-
-```
-copy .env.example .env
-docker compose up --build
-```
-Mở http://localhost:3000. Docker Compose dựng SQL Server 2022, tự tạo database (`db-init`), build và chạy 5 dịch vụ + frontend.
-Cổng 1433 mở ra máy chủ để bạn xem dữ liệu bằng SSMS (user `sa`, mật khẩu trong `.env`).
-
-## 7. Kiểm thử
-
-- `docs/api.http`: kịch bản thủ công trong IntelliJ (đăng nhập, đặt ghế, đặt trùng, thanh toán lỗi/thành công, hủy, thống kê).
-- `scripts/smoke-test.sh`: 28 ca kiểm thử tự động qua Gateway (xác thực, phân quyền, đặt trùng ghế, thanh toán idempotent, soát vé, chặn `/internal`).
-  Chạy bằng Git Bash: `bash scripts/smoke-test.sh`. Chạy lại nhiều lần có thể trùng ghế ngẫu nhiên, khi đó chạy lại hoặc khởi động lại Booking để nạp dữ liệu mới.
-- Thử đặt trùng bằng giao diện: đăng nhập `user@demo.vn` ở một cửa sổ và `user2@demo.vn` ở cửa sổ ẩn danh, cùng chọn một ghế rồi bấm giữ ghế.
-
-## 8. API chính (qua Gateway :8080)
+## 6. API chính (qua Gateway :8080)
 
 | Method | Đường dẫn | Quyền |
 |---|---|---|
@@ -163,20 +187,28 @@ Cổng 1433 mở ra máy chủ để bạn xem dữ liệu bằng SSMS (user `sa
 | PATCH | `/api/bookings/checkin/{ticketCode}` | ADMIN |
 | GET/PATCH | `/api/notifications`, `/unread-count`, `/read-all`, `/{id}/read` | Đăng nhập |
 
-## 9. Xử lý sự cố SQL Server
+## 7. Kiểm thử
+
+- `bash scripts/smoke-test.sh`: 28 ca kiểm thử qua Gateway khi hệ thống đang chạy (trên Windows dùng Git Bash). Bài này tạo đơn vé thật trong các tài khoản demo.
+- `mvn test` trong `movie-service`: kiểm thử phần đọc dữ liệu TMDB.
+- `docs/api.http`: gọi thử từng API trong IntelliJ.
+- Thử đặt trùng ghế: đăng nhập `user@demo.vn` và `user2@demo.vn` ở hai cửa sổ (một cửa sổ ẩn danh), cùng chọn một ghế rồi bấm giữ ghế.
+
+## 8. Xử lý sự cố
 
 | Triệu chứng | Cách xử lý |
 |---|---|
-| `Login failed for user 'sa'` | Chưa bật Mixed Mode, chưa ENABLE login `sa`, hoặc sai mật khẩu (xem mục 4 bước 1, 3, 4) |
-| `The TCP/IP connection to the host localhost, port 1433 has failed` | Bật TCP/IP và cổng 1433, khởi động lại dịch vụ SQL Server |
+| Build lỗi `Premature end of Content-Length` hoặc `Could not transfer artifact` | Mạng bị đứt, chạy lại `docker compose up --build -d`. Phần đã tải được giữ lại |
+| `port is already allocated` | Cổng 3000, 8080 hoặc 14333 đang bị chiếm. Tắt chương trình đó; riêng SQL Server có thể đổi `MSSQL_PORT` |
+| Web vẫn hiện phim cũ | Dữ liệu từ bản trước: `docker compose down -v` rồi `docker compose up -d` (xóa toàn bộ DB) |
+| `mssql` không lên trên Mac chip Apple | Docker Desktop, Settings, General, bật **Use Rosetta** |
+| `Login failed for user 'sa'` | Sai `DB_PASSWORD`, hoặc chưa bật Mixed Mode khi dùng SQL Server cài trên máy |
+| `The TCP/IP connection to the host localhost, port 1433 has failed` | SQL Server chưa chạy hoặc chưa bật TCP/IP (mục 3). Nếu dùng SQL Server trong Docker, đặt `DB_PORT=14333` |
 | `Cannot open database "movie_db"` | Chưa chạy `db/init.sql` |
-| `PKIX path building failed` | URL đã có `trustServerCertificate=true`; nếu bạn đổi URL, giữ lại tham số này |
-| Tiếng Việt thành `?` | Bảng cũ tạo trước khi bật NVARCHAR: xóa database đó rồi tạo lại bằng `db/init.sql` |
 
-## 10. Giới hạn hiện tại
+## 9. Giới hạn hiện tại
 
-- Thanh toán là giả lập (không gọi cổng thật); mã QR trên vé chỉ mang tính minh họa.
-- Hủy suất chiếu (ADMIN) chưa tự hủy và hoàn tiền các đơn đã đặt của suất đó.
-- Các dịch vụ gọi nhau đồng bộ qua REST với địa chỉ cấu hình sẵn (không dùng Eureka hay message broker) để dễ chạy trên máy cá nhân.
-- Chưa có kiểm thử tự động bằng JUnit; có `smoke-test.sh` thay thế.
-- Bản này **chưa được biên dịch và chạy thử** trong môi trường tạo ra nó (không có Maven, Node và SQL Server). Nếu gặp lỗi khi build hoặc chạy, hãy dán nguyên văn thông báo lỗi để sửa.
+- Thanh toán và email là giả lập; mã QR trên vé chỉ để minh họa.
+- Hủy suất chiếu chưa tự hủy và hoàn tiền các đơn đã đặt của suất đó.
+- Các dịch vụ gọi nhau đồng bộ qua REST với địa chỉ cấu hình sẵn, không dùng Eureka hay message broker.
+- Kiểm thử đơn vị mới có ở phần cập nhật phim.

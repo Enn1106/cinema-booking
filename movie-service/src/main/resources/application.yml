@@ -28,5 +28,9 @@ management:
 app:
   internal-token: ${INTERNAL_TOKEN:cinema-internal}
   seed: ${SEED:true}
+  # Tự lấy phim từ TMDB khi khởi động (cần mạng). Đặt MOVIE_SYNC=false để tắt.
+  movie-sync: ${MOVIE_SYNC:true}
+  # API Read Access Token của TMDB. Để trống thì đọc dòng TMDB_TOKEN trong .env ở thư mục gốc.
+  tmdb-token: ${TMDB_TOKEN:}
   # Thư mục chứa movies.json và posters/ (để trống: tự tìm thư mục data/ của repo)
   data-dir: ${DATA_DIR:}
