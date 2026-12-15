@@ -7,7 +7,7 @@ echo ==============================================
 echo   Ci Gi Vi - khoi dong tat ca dich vu
 echo ==============================================
 echo Can: JDK 17+, Maven (lenh mvn), Node 20+, va SQL Server dang chay o localhost:1433.
-echo Neu may chua co mvn, hay chay tung service trong IntelliJ (xem README muc 5).
+echo Neu may chua co mvn, hay chay tung service trong IntelliJ (xem README muc 3).
 echo.
 set /p DB_PASSWORD=Nhap mat khau tai khoan sa cua SQL Server (Enter = Cinema@12345):
 if "%DB_PASSWORD%"=="" set DB_PASSWORD=Cinema@12345

@@ -1,6 +1,7 @@
 # Chạy toàn bộ hệ thống: docker compose up --build
-# Chỉ frontend (3000) và API Gateway (8080) mở cổng ra máy chủ; SQL Server mở 1433 để bạn xem dữ liệu bằng SSMS/Azure Data Studio.
+# Chỉ frontend (3000) và API Gateway (8080) mở cổng ra máy chủ; SQL Server mở 14333 để bạn xem dữ liệu bằng SSMS/Azure Data Studio.
 x-service-env: &svc-env
+  TZ: Asia/Ho_Chi_Minh # giờ chiếu là giờ Việt Nam, container mặc định chạy giờ UTC
   DB_HOST: mssql
   DB_USER: sa
   DB_PASSWORD: ${DB_PASSWORD:-Cinema@12345}
@@ -14,7 +15,8 @@ services:
       ACCEPT_EULA: "Y"
       MSSQL_SA_PASSWORD: ${DB_PASSWORD:-Cinema@12345}
     ports:
-      - "1433:1433"
+      # Cổng 14333 để không đụng SQL Server cài sẵn trên máy (thường chiếm 1433).
+      - "${MSSQL_PORT:-14333}:1433"
     volumes:
       - mssqldata:/var/opt/mssql
     healthcheck:
@@ -58,6 +60,8 @@ services:
     environment:
       <<: *svc-env
       DATA_DIR: /data
+      TMDB_TOKEN: ${TMDB_TOKEN:-}
+      MOVIE_SYNC: ${MOVIE_SYNC:-true}
     volumes:
       - ./data:/data
     depends_on:

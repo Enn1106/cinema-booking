@@ -1,0 +1,9 @@
+# Giữ kiểu xuống dòng cố định để chạy giống nhau trên Windows, macOS và Linux.
+* text=auto
+*.sh text eol=lf
+*.sql text eol=lf
+Dockerfile text eol=lf
+*.bat text eol=crlf
+*.jpg binary
+*.png binary
+*.webp binary
