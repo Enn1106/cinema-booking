@@ -38,7 +38,7 @@ import org.springframework.stereotype.Component;
  * - Phim: từ data/movies.json (chung cho cả nhóm, nằm trên Git); không có thì dùng bản dự phòng trong .jar. Chỉ THÊM phim chưa có, không ghi đè.
  * - Rạp: 2 rạp Ci Gi Vi Hà Đông và Ci Gi Vi Cầu Giấy (sửa địa chỉ chi tiết ở trang Quản trị, tab Rạp chiếu).
  * - Suất chiếu: sinh tự động 5 ngày tới (giờ chiếu và giá vé là DỮ LIỆU MINH HỌA, không phải lịch thật).
- * Danh sách phim ban đầu lấy theo lịch chiếu của cụm rạp CGV trên Moveek và báo chí tháng 12/2026.
+ * Sau bước này, MovieSync cập nhật danh sách phim từ TMDB (cần mạng).
  */
 @Component
 public class DataSeeder implements CommandLineRunner {
@@ -99,7 +99,7 @@ public class DataSeeder implements CommandLineRunner {
         }
     }
 
-    /** 5 ngày tới, mỗi rạp chiếu 8 phim (phim đầu bảng chiếu ở cả hai rạp), mỗi phim một phòng riêng nên không chồng giờ. */
+    /** 5 ngày tới, mỗi rạp chiếu 8 phim mỗi ngày (phim đầu bảng chiếu ở cả hai rạp, các phim khác xoay vòng để phim nào cũng có suất), mỗi phim một phòng riêng nên không chồng giờ. */
     private void seedShowtimes(List<MovieData> data) {
         Map<String, List<String>> formatsByTitle = new HashMap<>();
         for (MovieData d : data) {
@@ -118,7 +118,7 @@ public class DataSeeder implements CommandLineRunner {
             boolean weekend = day.getDayOfWeek() == DayOfWeek.SATURDAY || day.getDayOfWeek() == DayOfWeek.SUNDAY;
             for (int c = 0; c < cs.size(); c++) {
                 for (int k = 0; k < MOVIES_PER_CINEMA; k++) {
-                    int idx = (k == 0 || others <= 0) ? 0 : 1 + (c * (MOVIES_PER_CINEMA - 2) + (k - 1) + d) % others;
+                    int idx = (k == 0 || others <= 0) ? 0 : 1 + ((d * cs.size() + c) * (MOVIES_PER_CINEMA - 1) + (k - 1)) % others;
                     Movie m = now.get(idx);
                     List<String> fmts = formatsByTitle.getOrDefault(m.title.trim().toLowerCase(Locale.ROOT), List.of("2D Phụ đề Việt"));
                     LocalTime[] slots = SLOT_SETS[k % 2];

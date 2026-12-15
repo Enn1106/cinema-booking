@@ -31,29 +31,30 @@ public class MovieImporter {
     @Transactional
     public Result upsert(List<MovieData> list, boolean overwrite) {
         Map<String, Movie> byTitle = new HashMap<>();
-        for (Movie m : movies.findAll()) byTitle.putIfAbsent(key(m.title), m);
+        Map<String, Movie> bySource = new HashMap<>();
+        for (Movie m : movies.findAll()) {
+            byTitle.putIfAbsent(key(m.title), m);
+            if (m.sourceUrl != null) bySource.put(m.sourceUrl, m);
+        }
         int created = 0, updated = 0, skipped = 0;
         for (MovieData d : list) {
             if (d == null || d.title() == null || d.title().isBlank()) {
                 skipped++;
                 continue;
             }
-            Movie m = byTitle.get(key(d.title()));
+            Movie m = d.sourceUrl() == null ? null : bySource.get(d.sourceUrl());
+            if (m == null) {
+                m = byTitle.get(key(d.title()));
+                // Trùng tên nhưng khác trang nguồn là hai phim khác nhau (ví dụ bản cũ và bản làm lại).
+                if (m != null && m.sourceUrl != null && d.sourceUrl() != null) m = null;
+            }
             boolean isNew = m == null;
             if (!isNew && !overwrite) {
                 skipped++;
                 continue;
             }
             if (isNew) m = new Movie();
-            m.title = d.title().trim();
-            m.genre = d.genre();
-            m.durationMinutes = d.durationMinutes() != null && d.durationMinutes() > 0 ? d.durationMinutes() : 100;
-            m.rating = d.rating() == null ? 0.0 : d.rating();
-            m.ageRating = d.ageRating() == null || d.ageRating().isBlank() ? null : d.ageRating().trim();
-            m.status = d.status() != null && STATUSES.contains(d.status()) ? d.status() : "NOW_SHOWING";
-            m.description = d.description();
-            m.posterUrl = posterToUrl(d.poster());
-            m.trailerUrl = d.trailerUrl() == null || d.trailerUrl().isBlank() ? null : d.trailerUrl().trim();
+            apply(m, d);
             movies.save(m);
             byTitle.put(key(m.title), m);
             if (isNew) created++;
@@ -62,10 +63,23 @@ public class MovieImporter {
         return new Result(created, updated, skipped);
     }
 
+    void apply(Movie m, MovieData d) {
+        m.title = d.title().trim();
+        m.genre = d.genre();
+        m.durationMinutes = d.durationMinutes() != null && d.durationMinutes() > 0 ? d.durationMinutes() : null;
+        m.rating = d.rating() == null ? 0.0 : d.rating();
+        m.ageRating = d.ageRating() == null || d.ageRating().isBlank() ? null : d.ageRating().trim();
+        m.status = d.status() != null && STATUSES.contains(d.status()) ? d.status() : "NOW_SHOWING";
+        m.description = d.description() != null && d.description().length() > 2000 ? d.description().substring(0, 2000) : d.description();
+        m.posterUrl = posterToUrl(d.poster());
+        m.trailerUrl = d.trailerUrl() == null || d.trailerUrl().isBlank() ? null : d.trailerUrl().trim();
+        if (d.sourceUrl() != null) m.sourceUrl = d.sourceUrl();
+    }
+
     public List<MovieData> exportAll() {
         return movies.findAll(Sort.by("id")).stream().map(m -> new MovieData(
                 m.title, m.genre, m.durationMinutes, m.rating, m.ageRating, m.status, m.description,
-                urlToPoster(m.posterUrl), m.trailerUrl, null)).toList();
+                urlToPoster(m.posterUrl), m.trailerUrl, null, m.sourceUrl)).toList();
     }
 
     /** "abc.jpg" thành /api/posters/abc.jpg; link http(s) giữ nguyên; tên tệp luôn bị cắt bỏ phần đường dẫn. */

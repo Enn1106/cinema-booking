@@ -6,6 +6,7 @@ import java.util.List;
 
 /**
  * Một phim trong data/movies.json. "poster" là tên tệp trong data/posters/ hoặc link http(s).
+ * "sourceUrl" là trang TMDB của phim, chỉ có ở phim do MovieSync lấy về (phim nhập tay để trống).
  * "formats" (tùy chọn) chỉ dùng khi sinh suất chiếu mẫu, ví dụ ["2D Phụ đề Việt", "2D Lồng tiếng"].
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -20,4 +21,5 @@ public record MovieData(
         String description,
         String poster,
         String trailerUrl,
-        List<String> formats) {}
+        List<String> formats,
+        String sourceUrl) {}
